@@ -55,7 +55,7 @@ String capitalize(String? s) {
 }
 
 // -------------------------------------------------------
-// NAVIGATION HELPER
+// NAVIGATION
 // -------------------------------------------------------
 
 void navigate({
@@ -65,31 +65,45 @@ void navigate({
   bool isRemoveUntil = false,
   Object? data,
 }) {
-  // Clear previous routes and navigate.
+  // Replace the current browser history entry.
   // Useful for Splash -> Login and Login -> Dashboard.
-  if (isRemoveUntil) {
+  if (isReplace || isRemoveUntil) {
     Router.neglect(context, () {
       context.go(route, extra: data);
     });
-  }
-
-  // Replace the current route.
-  else if (isReplace) {
-    context.pushReplacement(
-      route,
-      extra: data,
-    );
+    return;
   }
 
   // Normal navigation.
-  else {
-    context.push(
-      route,
-      extra: data,
-    );
-  }
+  // Updates browser URL and creates browser history entry.
+  context.go(route, extra: data);
 }
 
+// -------------------------------------------------------
+// PUSH NAVIGATION
+// Use only when you specifically need an imperative stack.
+// -------------------------------------------------------
+
+Future<T?> pushPage<T>({
+  required BuildContext context,
+  required String route,
+  Object? data,
+}) {
+  return context.push<T>(route, extra: data);
+}
+
+// -------------------------------------------------------
+// POP
+// -------------------------------------------------------
+
+void pop(
+  BuildContext context, {
+  Object? data,
+}) {
+  if (context.canPop()) {
+    context.pop(data);
+  }
+}
 // -------------------------------------------------------
 // NAMED ROUTE NAVIGATION
 // -------------------------------------------------------
@@ -126,19 +140,6 @@ void navigateNamed({
       queryParameters: queryParameters,
       extra: data,
     );
-  }
-}
-
-// -------------------------------------------------------
-// POP NAVIGATION
-// -------------------------------------------------------
-
-void pop(
-  BuildContext context, {
-  Object? data,
-}) {
-  if (context.canPop()) {
-    context.pop(data);
   }
 }
 

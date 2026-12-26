@@ -25,7 +25,7 @@ class AuthController extends GetxController implements GetxService {
   TextEditingController passwordController = TextEditingController();
   TextEditingController firstNameController = TextEditingController();
   TextEditingController lastNameController = TextEditingController();
-  TextEditingController companyNameController = TextEditingController();
+  TextEditingController businessNameController = TextEditingController();
   TextEditingController mobileController = TextEditingController();
   TextEditingController confirmPasswordController = TextEditingController();
   TextEditingController optController = TextEditingController();
@@ -161,7 +161,7 @@ class AuthController extends GetxController implements GetxService {
     passwordController.dispose();
     firstNameController.dispose();
     lastNameController.dispose();
-    companyNameController.dispose();
+    businessNameController.dispose();
     mobileController.dispose();
     confirmPasswordController.dispose();
     optController.dispose();

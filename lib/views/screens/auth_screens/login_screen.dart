@@ -1,7 +1,9 @@
 import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vlr/controllers/auth_controller.dart';
+import 'package:vlr/routes/app_routes.dart';
 import 'package:vlr/services/constants.dart';
 import 'package:vlr/services/custom_text.dart';
 import 'package:vlr/services/extensions.dart';
@@ -10,12 +12,63 @@ import 'package:vlr/views/base/custom_button.dart';
 import 'package:vlr/views/base/custom_image.dart';
 import 'package:vlr/views/screens/auth_screens/component/auth_appbar.dart';
 import 'package:vlr/views/screens/auth_screens/component/or_containue_widget.dart';
+import 'package:vlr/views/utility/app_image.dart';
 import 'package:vlr/views/utility/responsive_layout.dart';
 import 'package:vlr/views/widget/container/auth_container.dart';
 import 'package:vlr/views/widget/text_box/app_text_box.dart';
 
-class LoginScreen extends StatelessWidget {
+class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
+
+  @override
+  State<LoginScreen> createState() => _LoginScreenState();
+}
+
+class _LoginScreenState extends State<LoginScreen> {
+  final loginFormKey = GlobalKey<FormState>();
+  void loginSubmitFun() {
+    // navigate(
+    //                               context: context, page: DashboardScreen());
+    //                           FocusScope.of(context).unfocus();
+
+    if (loginFormKey.currentState!.validate()) {
+      // Call your AuthController
+      // login method here.
+    }
+  }
+
+  void registerAsSellerFun() {
+    navigate(
+      context: context,
+      route: AppRoutes.register,
+    );
+  }
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _initializeApp();
+    });
+  }
+
+  Future<void> _initializeApp() async {
+    try {
+      await precacheImage(
+        AppImages.imagesLoginSide,
+        context,
+      );
+    } catch (e) {
+      debugPrint('Image preload error: $e');
+    }
+
+    if (!mounted) return;
+
+    Router.neglect(context, () {
+      context.go(AppRoutes.login);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -59,6 +112,7 @@ class LoginScreen extends StatelessWidget {
                       chile:
                           GetBuilder<AuthController>(builder: (authController) {
                         return Form(
+                          key: loginFormKey,
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             mainAxisSize: MainAxisSize.min,
@@ -81,6 +135,7 @@ class LoginScreen extends StatelessWidget {
                                 preFixWidget: Icon(
                                   Icons.email_outlined,
                                   color: context.greyTheme,
+                                  size: 20,
                                 ),
                                 keyboardType: TextInputType.emailAddress,
                                 textInputAction: TextInputAction.next,
@@ -97,6 +152,7 @@ class LoginScreen extends StatelessWidget {
                                 preFixWidget: Icon(
                                   Icons.lock_outline,
                                   color: context.greyTheme,
+                                  size: 20,
                                 ),
                                 keyboardType: TextInputType.visiblePassword,
                                 textInputAction: TextInputAction.done,
@@ -130,16 +186,7 @@ class LoginScreen extends StatelessWidget {
 
                               // Login button.
                               CustomButton(
-                                onTap: () {
-                                  // navigate(
-                                  //     context: context, page: DashboardScreen());
-                                  // FocusScope.of(context).unfocus();
-
-                                  // if (_formKey.currentState!.validate()) {
-                                  //   // Call your AuthController
-                                  //   // login method here.
-                                  // }\
-                                },
+                                onTap: loginSubmitFun,
                                 title: "Login",
                               ),
 
@@ -187,11 +234,7 @@ class LoginScreen extends StatelessWidget {
                                     ),
                                     CustomButton(
                                       type: ButtonType.tertiary,
-                                      onTap: () {
-                                        // navigate(
-                                        //     context: context,
-                                        //     page: RegisterScreen());
-                                      },
+                                      onTap: registerAsSellerFun,
                                       title: "Register",
                                     ),
                                   ],

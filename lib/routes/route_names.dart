@@ -5,6 +5,7 @@ import 'package:vlr/routes/app_navigator_key.dart';
 import 'package:vlr/routes/app_router.dart';
 import 'package:vlr/routes/app_routes.dart';
 import 'package:vlr/views/screens/auth_screens/login_screen.dart';
+import 'package:vlr/views/screens/auth_screens/register_screen.dart';
 
 import 'package:vlr/views/screens/splash_screen/splash_screen.dart';
 
@@ -36,7 +37,7 @@ class AppRouter {
       GoRoute(
         path: AppRoutes.register,
         name: RouteNames.register,
-        builder: (context, state) => const RoutePlaceholder(title: 'Register'),
+        builder: (context, state) => const RegisterScreen(),
       ),
 
       GoRoute(

@@ -1,11 +1,11 @@
 import 'dart:async';
+import 'dart:developer';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
 import 'package:vlr/routes/app_routes.dart';
 import 'package:vlr/views/utility/app_them_helper.dart';
 import 'package:vlr/services/custom_text.dart';
 import 'package:vlr/services/theme.dart';
-import 'package:vlr/views/screens/auth_screens/login_screen.dart';
 import '../../../services/constants.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -29,6 +29,7 @@ class _SplashScreenState extends State<SplashScreen> {
       //     ),
       //   );
       // } else {
+      log("splach screen");
       navigate(
         context: context,
         route: AppRoutes.login,

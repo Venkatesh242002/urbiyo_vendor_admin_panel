@@ -310,6 +310,15 @@ extension Context on BuildContext {
     return null;
   }
 
+  // Password validation
+  String? validateField(String? value, String name) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter your $name';
+    }
+
+    return null;
+  }
+
   // Mobile validation
   String? validateMobile(String? value) {
     if (value == null || value.trim().isEmpty) {
