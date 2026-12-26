@@ -110,6 +110,8 @@ extension AppThemeColors on BuildContext {
   // for a purple gradient button.
   Color get whiteTheme => isDarkTheme ? black : white;
 
+  Color get background => isDarkTheme ? const Color(0xFF0F172A) : paleCream;
+
   // Reusable card decoration
   BoxDecoration get containerDecoration => BoxDecoration(
         color: cardColor,
@@ -231,6 +233,7 @@ class CustomTheme {
         isDark ? const Color(0xFF94A3B8) : const Color(0xFF8A9099);
     final Color secondary = isDark ? const Color(0xFFFBBF24) : amberColor;
     final Color error = isDark ? const Color(0xFFF87171) : errorBase;
+    final Color appBackground = isDark ? const Color(0xFF0F172A) : white;
 
     final ColorScheme colorScheme = ColorScheme.fromSeed(
       seedColor: primaryOrange,
@@ -416,7 +419,7 @@ class CustomTheme {
 
       // App bar and system bars.
       appBarTheme: AppBarTheme(
-        backgroundColor: background,
+        backgroundColor: appBackground,
         foregroundColor: primaryText,
         elevation: 0,
         scrolledUnderElevation: 0,

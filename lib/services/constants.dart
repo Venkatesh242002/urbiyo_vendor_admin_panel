@@ -2,10 +2,9 @@
 
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
-import 'package:vlr/main.dart';
-import 'package:vlr/services/route_helper.dart';
-import 'package:page_transition/page_transition.dart';
+import 'package:vlr/routes/app_navigator_key.dart';
 import 'package:toastification/toastification.dart';
+import 'package:go_router/go_router.dart';
 
 class PriceConverter {
   static String convert(dynamic price) {
@@ -55,44 +54,92 @@ String capitalize(String? s) {
   return s[0].toUpperCase() + s.substring(1);
 }
 
+// -------------------------------------------------------
+// NAVIGATION HELPER
+// -------------------------------------------------------
+
 void navigate({
-  PageTransitionType type = PageTransitionType.fade,
   required BuildContext context,
-  required Widget page,
+  required String route,
   bool isReplace = false,
   bool isRemoveUntil = false,
-  Duration duration = const Duration(milliseconds: 300),
+  Object? data,
 }) {
-  if (isReplace) {
-    Navigator.of(context).pushReplacement(
-      getCustomRoute(
-        child: page,
-        type: type,
-        duration: duration,
-      ),
+  // Clear previous routes and navigate.
+  // Useful for Splash -> Login and Login -> Dashboard.
+  if (isRemoveUntil) {
+    Router.neglect(context, () {
+      context.go(route, extra: data);
+    });
+  }
+
+  // Replace the current route.
+  else if (isReplace) {
+    context.pushReplacement(
+      route,
+      extra: data,
     );
-  } else if (isRemoveUntil) {
-    Navigator.of(context).pushAndRemoveUntil(
-      getCustomRoute(
-        child: page,
-        type: type,
-        duration: duration,
-      ),
-      (route) => false,
-    );
-  } else {
-    Navigator.of(context).push(
-      getCustomRoute(
-        child: page,
-        type: type,
-        duration: duration,
-      ),
+  }
+
+  // Normal navigation.
+  else {
+    context.push(
+      route,
+      extra: data,
     );
   }
 }
 
-void pop(BuildContext context, {dynamic data}) {
-  Navigator.pop(context, data);
+// -------------------------------------------------------
+// NAMED ROUTE NAVIGATION
+// -------------------------------------------------------
+
+void navigateNamed({
+  required BuildContext context,
+  required String routeName,
+  bool isReplace = false,
+  bool isRemoveUntil = false,
+  Map<String, String> pathParameters = const {},
+  Map<String, dynamic> queryParameters = const {},
+  Object? data,
+}) {
+  if (isRemoveUntil) {
+    Router.neglect(context, () {
+      context.goNamed(
+        routeName,
+        pathParameters: pathParameters,
+        queryParameters: queryParameters,
+        extra: data,
+      );
+    });
+  } else if (isReplace) {
+    context.pushReplacementNamed(
+      routeName,
+      pathParameters: pathParameters,
+      queryParameters: queryParameters,
+      extra: data,
+    );
+  } else {
+    context.pushNamed(
+      routeName,
+      pathParameters: pathParameters,
+      queryParameters: queryParameters,
+      extra: data,
+    );
+  }
+}
+
+// -------------------------------------------------------
+// POP NAVIGATION
+// -------------------------------------------------------
+
+void pop(
+  BuildContext context, {
+  Object? data,
+}) {
+  if (context.canPop()) {
+    context.pop(data);
+  }
 }
 
 enum ToastType {
@@ -112,9 +159,12 @@ void showToast({
   ToastificationStyle? toastificationStyle,
   bool? typeCheck,
 }) {
-  final context = navigatorKey.currentContext;
+  final context = rootNavigatorKey.currentContext;
 
-  if (context == null) return;
+  if (context == null) {
+    debugPrint('Toast not displayed: Navigator context is unavailable.');
+    return;
+  }
 
   final theme = Theme.of(context);
   final colorScheme = theme.colorScheme;
@@ -125,7 +175,6 @@ void showToast({
           ? ToastificationType.success
           : ToastificationType.error);
 
-  // Select the accent color and icon according to toast type.
   late final Color accentColor;
   late final IconData iconData;
 
@@ -147,18 +196,14 @@ void showToast({
     context: context,
     alignment: Alignment.topLeft,
     type: resolvedType,
-
-    // Adapt the toast to the active theme.
     style: toastificationStyle ?? ToastificationStyle.minimal,
     backgroundColor: colorScheme.surface,
     foregroundColor: colorScheme.onSurface,
     primaryColor: accentColor,
-
     borderSide: BorderSide(
       color: colorScheme.outlineVariant,
     ),
     borderRadius: BorderRadius.circular(12),
-
     boxShadow: [
       BoxShadow(
         color: theme.shadowColor.withValues(
@@ -168,7 +213,6 @@ void showToast({
         offset: const Offset(0, 4),
       ),
     ],
-
     title: Text(
       message,
       style: theme.textTheme.bodyMedium?.copyWith(
@@ -177,7 +221,6 @@ void showToast({
         fontWeight: FontWeight.w600,
       ),
     ),
-
     description: description != null
         ? Text(
             description,
@@ -186,12 +229,10 @@ void showToast({
             ),
           )
         : null,
-
     icon: Icon(
       iconData,
       color: accentColor,
     ),
-
     autoCloseDuration: const Duration(seconds: 2),
   );
 }
@@ -207,7 +248,7 @@ class AppConstants {
 
   static String baseUrl = 'https://app.feetrack.in/api';
 
-  static String appNameFirstHalf = 'Tpipay';
+  static String appNameFirstHalf = 'Urbiyo';
   static String appNameSecondHalf = '';
 
   static String appName = '$appNameFirstHalf $appNameSecondHalf';

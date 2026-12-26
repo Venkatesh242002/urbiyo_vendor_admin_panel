@@ -2,6 +2,14 @@
 class Assets {
   Assets._();
   
+  /// Assets for imagesLoginBackGround
+  /// assets/images/login-back-ground.jpg
+  static const String imagesLoginBackGround = "assets/images/login-back-ground.jpg";
+
+  /// Assets for imagesLoginSide
+  /// assets/images/login-side.jpg
+  static const String imagesLoginSide = "assets/images/login-side.jpg";
+
   /// Assets for imagesLogo
   /// assets/images/logo.png
   static const String imagesLogo = "assets/images/logo.png";
@@ -18,6 +26,10 @@ class Assets {
   /// assets/images/name.png
   static const String imagesName = "assets/images/name.png";
 
+  /// Assets for imagesNameColor
+  /// assets/images/name_color.png
+  static const String imagesNameColor = "assets/images/name_color.png";
+
   /// Assets for imagesNoProfile
   /// assets/images/no-profile.png
   static const String imagesNoProfile = "assets/images/no-profile.png";
@@ -30,18 +42,6 @@ class Assets {
   /// assets/images/shimmer.gif
   static const String imagesShimmer = "assets/images/shimmer.gif";
 
-  /// Assets for imagesSplachImage
-  /// assets/images/splach-image.png
-  static const String imagesSplachImage = "assets/images/splach-image.png";
-
-  /// Assets for imagesSplachScreenBg
-  /// assets/images/splach-screen-bg.png
-  static const String imagesSplachScreenBg = "assets/images/splach-screen-bg.png";
-
-  /// Assets for imagesSplashImageDart
-  /// assets/images/splash-image-dart.png
-  static const String imagesSplashImageDart = "assets/images/splash-image-dart.png";
-
   /// Assets for imagesTabletSplashBackground
   /// assets/images/tablet-splash-background.jpg
   static const String imagesTabletSplashBackground = "assets/images/tablet-splash-background.jpg";
@@ -49,5 +49,13 @@ class Assets {
   /// Assets for imagesWebSplashBackground
   /// assets/images/web-splash-background.jpg
   static const String imagesWebSplashBackground = "assets/images/web-splash-background.jpg";
+
+  /// Assets for svgsGoogleLogo
+  /// assets/svgs/google-logo.svg
+  static const String svgsGoogleLogo = "assets/svgs/google-logo.svg";
+
+  /// Assets for svgsQuestionMark
+  /// assets/svgs/question-mark.svg
+  static const String svgsQuestionMark = "assets/svgs/question-mark.svg";
 }
 

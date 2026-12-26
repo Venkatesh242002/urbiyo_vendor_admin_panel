@@ -45,9 +45,49 @@ extension CapExtension on String? {
   bool get isEmail => RegExp(
           r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$')
       .hasMatch(this!);
-  bool get isNotEmail => !(RegExp(
-          r'^(([^<>()[\]\\.,;:\s@\"]+(\.[^<>()[\]\\.,;:\s@\"]+)*)|(\".+\"))@((\[[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\.[0-9]{1,3}\])|(([a-zA-Z\-0-9]+\.)+[a-zA-Z]{2,}))$')
-      .hasMatch(this!));
+
+  String? validateText({required String? value, required String name}) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter your $name';
+    }
+
+    return null;
+  }
+
+  String? validateEmail(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter your email address';
+    }
+
+    final emailRegex = RegExp(
+      r'^[^@\s]+@[^@\s]+\.[^@\s]{2,}$',
+    );
+
+    if (!emailRegex.hasMatch(value.trim())) {
+      return 'Please enter a valid email address';
+    }
+
+    return null;
+  }
+
+  String? validateMobile(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter your mobile number';
+    }
+
+    final mobile = value.trim();
+
+    if (mobile.length != 10) {
+      return 'Mobile number must be exactly 10 digits';
+    }
+
+    if (!RegExp(r'^[6-9]\d{9}$').hasMatch(mobile)) {
+      return 'Please enter a valid mobile number';
+    }
+
+    return null;
+  }
+
   String get initials {
     if (isValid) {
       var list = this!.trim().split(' ');
@@ -233,8 +273,53 @@ extension GetRequest on Map {
 
 extension Context on BuildContext {
   ThemeData get theme => Theme.of(this);
+
   TextTheme get textTheme => Theme.of(this).textTheme;
+
   Color get primaryColor => Theme.of(this).primaryColor;
+
   double get bottomViewInsets => MediaQuery.of(this).viewInsets.bottom;
-// Color get context.primaryColor => Theme.of(this).copyWith();
+
+  // Email validation
+  String? validateEmail(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter your email address';
+    }
+
+    final emailRegex = RegExp(
+      r'^[^@\s]+@[^@\s]+\.[^@\s]{2,}$',
+    );
+
+    if (!emailRegex.hasMatch(value.trim())) {
+      return 'Please enter a valid email address';
+    }
+
+    return null;
+  }
+
+  // Password validation
+  String? validatePassword(String? value) {
+    if (value == null || value.isEmpty) {
+      return 'Please enter your password';
+    }
+
+    if (value.length < 8) {
+      return 'Password must contain at least 8 characters';
+    }
+
+    return null;
+  }
+
+  // Mobile validation
+  String? validateMobile(String? value) {
+    if (value == null || value.trim().isEmpty) {
+      return 'Please enter your mobile number';
+    }
+
+    if (!RegExp(r'^[6-9]\d{9}$').hasMatch(value.trim())) {
+      return 'Please enter a valid 10-digit mobile number';
+    }
+
+    return null;
+  }
 }

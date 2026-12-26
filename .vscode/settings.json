@@ -1,0 +1,5 @@
+{
+  "dart.env": {
+    "CHROME_EXECUTABLE": "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"
+  }
+}

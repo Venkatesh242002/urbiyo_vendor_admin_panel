@@ -1,14 +1,12 @@
 import 'dart:async';
 import 'package:material_ui/material_ui.dart';
 import 'package:flutter/services.dart';
+import 'package:vlr/routes/app_routes.dart';
 import 'package:vlr/views/utility/app_them_helper.dart';
 import 'package:vlr/services/custom_text.dart';
 import 'package:vlr/services/theme.dart';
 import 'package:vlr/views/screens/auth_screens/login_screen.dart';
-import 'package:vlr/views/utility/responsive_layout.dart';
-
 import '../../../services/constants.dart';
-import '../../base/custom_image.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({Key? key}) : super(key: key);
@@ -31,8 +29,11 @@ class _SplashScreenState extends State<SplashScreen> {
       //     ),
       //   );
       // } else {
-      navigate(context: context, page: LoginScreen());
-      // }
+      navigate(
+        context: context,
+        route: AppRoutes.login,
+        isRemoveUntil: true,
+      ); // }
     });
 
 //    Get.find<BasicController>().fetchSettings().then((value) async {
