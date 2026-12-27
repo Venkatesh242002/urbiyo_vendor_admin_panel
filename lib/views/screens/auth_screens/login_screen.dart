@@ -11,7 +11,6 @@ import 'package:vlr/views/base/custom_button.dart';
 import 'package:vlr/views/base/custom_image.dart';
 import 'package:vlr/views/screens/auth_screens/component/auth_appbar.dart';
 import 'package:vlr/views/screens/auth_screens/component/or_containue_widget.dart';
-import 'package:vlr/views/utility/app_image.dart';
 import 'package:vlr/views/utility/responsive_layout.dart';
 import 'package:vlr/views/widget/container/auth_container.dart';
 import 'package:vlr/views/widget/text_box/app_text_box.dart';

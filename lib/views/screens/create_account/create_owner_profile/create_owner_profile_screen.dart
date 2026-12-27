@@ -1,5 +1,4 @@
 import 'package:material_ui/material_ui.dart';
-import 'package:vlr/routes/app_routes.dart';
 import 'package:vlr/services/theme.dart';
 import 'package:vlr/views/screens/auth_screens/component/auth_appbar.dart';
 import 'package:vlr/views/screens/create_account/create_owner_profile/component/owner_profile_form.dart';

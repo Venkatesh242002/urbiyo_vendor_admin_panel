@@ -76,6 +76,9 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
 
             debugShowCheckedModeBanner: false,
 
+            // Application initialization route
+            initialRoute: AppRouter.initialRoute,
+
             // All application routes.
             routes: AppRouter.routes,
 

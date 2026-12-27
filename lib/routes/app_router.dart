@@ -12,6 +12,9 @@ import 'package:vlr/views/screens/dashboard/dashboard_screen.dart';
 class AppRouter {
   AppRouter._();
 
+  // Initial application route
+  static const String initialRoute = AppRoutes.splash;
+
   static final Map<String, WidgetBuilder> routes = {
     // Authentication
     AppRoutes.splash: (context) => const SplashScreen(),
@@ -58,10 +61,7 @@ class AppRouter {
     AppRoutes.profile: (context) => const RoutePlaceholder(title: 'Profile'),
   };
 
-  // Unknown route
-  static Route<dynamic> onUnknownRoute(
-    RouteSettings settings,
-  ) {
+  static Route<dynamic> onUnknownRoute(RouteSettings settings) {
     return MaterialPageRoute(
       settings: settings,
       builder: (context) => const RoutePlaceholder(
