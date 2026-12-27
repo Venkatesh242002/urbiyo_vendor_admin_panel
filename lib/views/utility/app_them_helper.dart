@@ -32,4 +32,5 @@ extension AppGlobals on BuildContext {
 
   // Splash background image
   String get logo => Assets.imagesLogo;
+  String get imageBank => Assets.imagesBank;
 }

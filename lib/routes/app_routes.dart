@@ -10,6 +10,7 @@ class AppRoutes {
   // Seller onboarding
   static const String createOwnerProfile = '/create-owner-profile';
   static const String createStoreDetailsScreen = '/create-store-details';
+  static const String createBankAccountScreen = '/create-bank-account';
 
   // Dashboard
   static const String dashboard = '/dashboard';

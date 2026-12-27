@@ -6,6 +6,10 @@ class Assets {
   /// assets/images/account-create-bg.jpg
   static const String imagesAccountCreateBg = "assets/images/account-create-bg.jpg";
 
+  /// Assets for imagesBank
+  /// assets/images/bank.png
+  static const String imagesBank = "assets/images/bank.png";
+
   /// Assets for imagesLoginSide
   /// assets/images/login-side.jpg
   static const String imagesLoginSide = "assets/images/login-side.jpg";
