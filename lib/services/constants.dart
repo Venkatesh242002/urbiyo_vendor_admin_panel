@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:vlr/routes/app_navigator_key.dart';
 import 'package:toastification/toastification.dart';
-import 'package:go_router/go_router.dart';
 
 class PriceConverter {
   static String convert(dynamic price) {
@@ -53,7 +52,6 @@ String capitalize(String? s) {
   if (s == null || s.isEmpty) return "";
   return s[0].toUpperCase() + s.substring(1);
 }
-
 // -------------------------------------------------------
 // NAVIGATION
 // -------------------------------------------------------
@@ -65,31 +63,23 @@ void navigate({
   bool isRemoveUntil = false,
   Object? data,
 }) {
-  // Replace the current browser history entry.
-  // Useful for Splash -> Login and Login -> Dashboard.
-  if (isReplace || isRemoveUntil) {
-    Router.neglect(context, () {
-      context.go(route, extra: data);
-    });
-    return;
+  if (isRemoveUntil) {
+    Navigator.of(context).pushNamedAndRemoveUntil(
+      route,
+      (route) => false,
+      arguments: data,
+    );
+  } else if (isReplace) {
+    Navigator.of(context).pushReplacementNamed(
+      route,
+      arguments: data,
+    );
+  } else {
+    Navigator.of(context).pushNamed(
+      route,
+      arguments: data,
+    );
   }
-
-  // Normal navigation.
-  // Updates browser URL and creates browser history entry.
-  context.go(route, extra: data);
-}
-
-// -------------------------------------------------------
-// PUSH NAVIGATION
-// Use only when you specifically need an imperative stack.
-// -------------------------------------------------------
-
-Future<T?> pushPage<T>({
-  required BuildContext context,
-  required String route,
-  Object? data,
-}) {
-  return context.push<T>(route, extra: data);
 }
 
 // -------------------------------------------------------
@@ -100,47 +90,17 @@ void pop(
   BuildContext context, {
   Object? data,
 }) {
-  if (context.canPop()) {
-    context.pop(data);
+  if (Navigator.of(context).canPop()) {
+    Navigator.of(context).pop(data);
   }
 }
+
 // -------------------------------------------------------
-// NAMED ROUTE NAVIGATION
+// CHECK NAVIGATION
 // -------------------------------------------------------
 
-void navigateNamed({
-  required BuildContext context,
-  required String routeName,
-  bool isReplace = false,
-  bool isRemoveUntil = false,
-  Map<String, String> pathParameters = const {},
-  Map<String, dynamic> queryParameters = const {},
-  Object? data,
-}) {
-  if (isRemoveUntil) {
-    Router.neglect(context, () {
-      context.goNamed(
-        routeName,
-        pathParameters: pathParameters,
-        queryParameters: queryParameters,
-        extra: data,
-      );
-    });
-  } else if (isReplace) {
-    context.pushReplacementNamed(
-      routeName,
-      pathParameters: pathParameters,
-      queryParameters: queryParameters,
-      extra: data,
-    );
-  } else {
-    context.pushNamed(
-      routeName,
-      pathParameters: pathParameters,
-      queryParameters: queryParameters,
-      extra: data,
-    );
-  }
+bool canPop(BuildContext context) {
+  return Navigator.of(context).canPop();
 }
 
 enum ToastType {

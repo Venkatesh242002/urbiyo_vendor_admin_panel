@@ -1,6 +1,5 @@
 import 'package:flutter/services.dart';
 import 'package:get/state_manager.dart';
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vlr/controllers/auth_controller.dart';
 import 'package:vlr/services/constants.dart';

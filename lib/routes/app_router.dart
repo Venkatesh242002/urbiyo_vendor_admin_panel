@@ -1,26 +1,97 @@
-class RouteNames {
-  RouteNames._();
+import 'package:material_ui/material_ui.dart';
 
-  static const splash = 'splash';
-  static const login = 'login';
-  static const register = 'register';
-  static const forgotPassword = 'forgotPassword';
+import 'package:vlr/routes/app_routes.dart';
 
-  //* Account create screen
-  static const createOwnerProfile = 'createOwnerProfile';
+import 'package:vlr/views/screens/splash_screen/splash_screen.dart';
+import 'package:vlr/views/screens/auth_screens/login_screen.dart';
+import 'package:vlr/views/screens/auth_screens/register_screen.dart';
 
-  static const dashboard = 'dashboard';
+import 'package:vlr/views/screens/create_account/create_owner_profile/create_owner_profile_screen.dart';
+import 'package:vlr/views/screens/dashboard/dashboard_screen.dart';
 
-  static const products = 'products';
-  static const addProduct = 'addProduct';
-  static const editProduct = 'editProduct';
+class AppRouter {
+  AppRouter._();
 
-  static const orders = 'orders';
-  static const orderDetails = 'orderDetails';
+  static final Map<String, WidgetBuilder> routes = {
+    // Authentication
+    AppRoutes.splash: (context) => const SplashScreen(),
 
-  static const businessProfile = 'businessProfile';
-  static const settings = 'settings';
-  static const notifications = 'notifications';
-  static const support = 'support';
-  static const profile = 'profile';
+    AppRoutes.login: (context) => const LoginScreen(),
+
+    AppRoutes.register: (context) => const RegisterScreen(),
+
+    AppRoutes.forgotPassword: (context) =>
+        const RoutePlaceholder(title: 'Forgot Password'),
+
+    // Seller onboarding
+    AppRoutes.createOwnerProfile: (context) => const CreateOwnerProfileScreen(),
+
+    // Dashboard
+    AppRoutes.dashboard: (context) => DashboardScreen(),
+
+    // Products
+    AppRoutes.products: (context) => const RoutePlaceholder(title: 'Products'),
+
+    AppRoutes.addProduct: (context) =>
+        const RoutePlaceholder(title: 'Add Product'),
+
+    AppRoutes.editProduct: (context) =>
+        const RoutePlaceholder(title: 'Edit Product'),
+
+    // Orders
+    AppRoutes.orders: (context) => const RoutePlaceholder(title: 'Orders'),
+
+    AppRoutes.orderDetails: (context) =>
+        const RoutePlaceholder(title: 'Order Details'),
+
+    // Business
+    AppRoutes.businessProfile: (context) =>
+        const RoutePlaceholder(title: 'Business Profile'),
+
+    AppRoutes.settings: (context) => const RoutePlaceholder(title: 'Settings'),
+
+    AppRoutes.notifications: (context) =>
+        const RoutePlaceholder(title: 'Notifications'),
+
+    AppRoutes.support: (context) => const RoutePlaceholder(title: 'Support'),
+
+    AppRoutes.profile: (context) => const RoutePlaceholder(title: 'Profile'),
+  };
+
+  // Unknown route
+  static Route<dynamic> onUnknownRoute(
+    RouteSettings settings,
+  ) {
+    return MaterialPageRoute(
+      settings: settings,
+      builder: (context) => const RoutePlaceholder(
+        title: 'Page Not Found',
+      ),
+    );
+  }
+}
+
+// Temporary screen
+class RoutePlaceholder extends StatelessWidget {
+  final String title;
+
+  const RoutePlaceholder({
+    super.key,
+    required this.title,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(
+        title: Text(title),
+      ),
+      body: Center(
+        child: Text(
+          title,
+          style: Theme.of(context).textTheme.headlineSmall,
+        ),
+      ),
+    );
+  }
 }

@@ -33,8 +33,10 @@ class _SplashScreenState extends State<SplashScreen> {
       navigate(
         context: context,
         route: AppRoutes.login,
-        isRemoveUntil: true,
-      ); // }
+        isReplace: true,
+      );
+
+      // }
     });
 
 //    Get.find<BasicController>().fetchSettings().then((value) async {

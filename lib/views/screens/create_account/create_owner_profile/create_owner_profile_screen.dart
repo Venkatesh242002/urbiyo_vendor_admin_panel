@@ -1,4 +1,3 @@
-import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vlr/routes/app_routes.dart';
 import 'package:vlr/services/theme.dart';
@@ -23,26 +22,26 @@ class _CreateOwnerProfileScreenState extends State<CreateOwnerProfileScreen> {
     // TODO: implement initState
     super.initState();
     WidgetsBinding.instance.addPostFrameCallback((_) {
-      _initializeApp();
+      // _initializeApp();
     });
   }
 
-  Future<void> _initializeApp() async {
-    try {
-      await precacheImage(
-        AppImages.imagesLoginSide,
-        context,
-      );
-    } catch (e) {
-      debugPrint('Image preload error: $e');
-    }
+  // Future<void> _initializeApp() async {
+  //   try {
+  //     await precacheImage(
+  //       AppImages.imagesLoginSide,
+  //       context,
+  //     );
+  //   } catch (e) {
+  //     debugPrint('Image preload error: $e');
+  //   }
 
-    if (!mounted) return;
+  //   if (!mounted) return;
 
-    Router.neglect(context, () {
-      context.go(AppRoutes.createOwnerProfile);
-    });
-  }
+  //   Router.neglect(context, () {
+  //     context.go(AppRoutes.createOwnerProfile);
+  //   });
+  // }
 
   @override
   Widget build(BuildContext context) {
