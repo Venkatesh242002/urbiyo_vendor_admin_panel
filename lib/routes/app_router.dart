@@ -6,6 +6,9 @@ class RouteNames {
   static const register = 'register';
   static const forgotPassword = 'forgotPassword';
 
+  //* Account create screen
+  static const createOwnerProfile = 'createOwnerProfile';
+
   static const dashboard = 'dashboard';
 
   static const products = 'products';

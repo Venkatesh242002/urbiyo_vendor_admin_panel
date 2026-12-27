@@ -6,4 +6,7 @@ class AppImages {
 
   static final ImageProvider imagesLoginSide =
       AssetImage(Assets.imagesLoginSide);
+
+  static final ImageProvider imagesAccountCreateBg =
+      AssetImage(Assets.imagesAccountCreateBg);
 }

@@ -7,6 +7,9 @@ class AppRoutes {
   static const String register = '/register';
   static const String forgotPassword = '/forgot-password';
 
+  //* Account create screen
+  static const createOwnerProfile = '/create-owner-profile';
+
   // Dashboard
   static const String dashboard = '/dashboard';
 

@@ -6,6 +6,7 @@ import 'package:vlr/routes/app_router.dart';
 import 'package:vlr/routes/app_routes.dart';
 import 'package:vlr/views/screens/auth_screens/login_screen.dart';
 import 'package:vlr/views/screens/auth_screens/register_screen.dart';
+import 'package:vlr/views/screens/create_account/create_owner_profile/create_owner_profile_screen.dart';
 
 import 'package:vlr/views/screens/splash_screen/splash_screen.dart';
 
@@ -16,7 +17,8 @@ class AppRouter {
 
   static final GoRouter router = GoRouter(
     navigatorKey: rootNavigatorKey,
-    initialLocation: AppRoutes.splash,
+    // initialLocation: AppRoutes.splash,
+    initialLocation: AppRoutes.createOwnerProfile,
     routes: [
       // --------------------------------
       // AUTHENTICATION
@@ -45,6 +47,14 @@ class AppRouter {
         name: RouteNames.forgotPassword,
         builder: (context, state) =>
             const RoutePlaceholder(title: 'Forgot Password'),
+      ),
+
+      //* Account create screen
+
+      GoRoute(
+        path: AppRoutes.createOwnerProfile,
+        name: RouteNames.createOwnerProfile,
+        builder: (context, state) => CreateOwnerProfileScreen(),
       ),
 
       // --------------------------------

@@ -506,7 +506,7 @@ class CustomTheme {
               isDark ? const Color(0xFF4B3B32) : const Color(0xFFF3D5C5),
           disabledForegroundColor: mutedText,
           elevation: 0,
-          minimumSize: const Size.fromHeight(48),
+          minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           textStyle: textTheme.labelLarge?.copyWith(color: onPrimary),
           shape: RoundedRectangleBorder(borderRadius: buttonRadius),
@@ -519,7 +519,7 @@ class CustomTheme {
           disabledBackgroundColor:
               isDark ? const Color(0xFF4B3B32) : const Color(0xFFF3D5C5),
           disabledForegroundColor: mutedText,
-          minimumSize: const Size.fromHeight(48),
+          minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           textStyle: textTheme.labelLarge?.copyWith(color: onPrimary),
           shape: RoundedRectangleBorder(borderRadius: buttonRadius),
@@ -529,7 +529,7 @@ class CustomTheme {
         style: OutlinedButton.styleFrom(
           foregroundColor: primary,
           side: BorderSide(color: primary),
-          minimumSize: const Size.fromHeight(48),
+          minimumSize: const Size(0, 48),
           padding: const EdgeInsets.symmetric(horizontal: 20, vertical: 14),
           textStyle: textTheme.labelLarge,
           shape: RoundedRectangleBorder(borderRadius: buttonRadius),

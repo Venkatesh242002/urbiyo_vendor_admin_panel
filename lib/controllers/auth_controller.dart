@@ -4,6 +4,7 @@ import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 
 import '../data/models/response/user_model.dart';
 import '../data/repositories/auth_repo.dart';
+import 'package:file_picker/file_picker.dart';
 
 class AuthController extends GetxController implements GetxService {
   final AuthRepo authRepo;
@@ -24,11 +25,99 @@ class AuthController extends GetxController implements GetxService {
   TextEditingController emailController = TextEditingController();
   TextEditingController passwordController = TextEditingController();
   TextEditingController firstNameController = TextEditingController();
+  TextEditingController middleNameController = TextEditingController();
   TextEditingController lastNameController = TextEditingController();
   TextEditingController businessNameController = TextEditingController();
   TextEditingController mobileController = TextEditingController();
   TextEditingController confirmPasswordController = TextEditingController();
   TextEditingController optController = TextEditingController();
+
+  // owner profile
+  TextEditingController dateOfBirthController = TextEditingController();
+
+  String? selectedGender;
+
+  void selectGender(String gender) {
+    selectedGender = gender;
+    update();
+  }
+
+// Aadhaar front and back images
+  PlatformFile? aadhaarFrontFile;
+  PlatformFile? aadhaarBackFile;
+
+  String? aadhaarFrontError;
+  String? aadhaarBackError;
+
+// Pick front image
+  Future<void> pickAadhaarFront() async {
+    await _pickAadhaarImage(isFront: true);
+  }
+
+// Pick back image
+  Future<void> pickAadhaarBack() async {
+    await _pickAadhaarImage(isFront: false);
+  }
+
+// Common image picker
+  Future<void> _pickAadhaarImage({
+    required bool isFront,
+  }) async {
+    try {
+      final result = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['jpg', 'jpeg', 'png'],
+        withData: true,
+      );
+
+      if (result == null || result.files.isEmpty) return;
+
+      final file = result.files.single;
+
+      if (file.size > 5 * 1024 * 1024) {
+        if (isFront) {
+          aadhaarFrontError = 'Front image must not exceed 5 MB';
+        } else {
+          aadhaarBackError = 'Back image must not exceed 5 MB';
+        }
+
+        update();
+        return;
+      }
+
+      if (isFront) {
+        aadhaarFrontFile = file;
+        aadhaarFrontError = null;
+      } else {
+        aadhaarBackFile = file;
+        aadhaarBackError = null;
+      }
+
+      update();
+    } catch (e) {
+      if (isFront) {
+        aadhaarFrontError = 'Unable to select front image';
+      } else {
+        aadhaarBackError = 'Unable to select back image';
+      }
+
+      update();
+    }
+  }
+
+// Remove front image
+  void removeAadhaarFront() {
+    aadhaarFrontFile = null;
+    aadhaarFrontError = null;
+    update();
+  }
+
+// Remove back image
+  void removeAadhaarBack() {
+    aadhaarBackFile = null;
+    aadhaarBackError = null;
+    update();
+  }
 
   // Future<ResponseModel> generatedOtp({required String phone}) async {
   //   log('----------- generatedOtp Called ----------');

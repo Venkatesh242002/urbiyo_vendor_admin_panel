@@ -1,5 +1,6 @@
 {
   "dart.env": {
     "CHROME_EXECUTABLE": "/Applications/Brave Browser.app/Contents/MacOS/Brave Browser"
-  }
+  },
+  "dart.flutterSdkPath": ".fvm/versions/3.50.4"
 }

@@ -2,9 +2,9 @@
 class Assets {
   Assets._();
   
-  /// Assets for imagesLoginBackGround
-  /// assets/images/login-back-ground.jpg
-  static const String imagesLoginBackGround = "assets/images/login-back-ground.jpg";
+  /// Assets for imagesAccountCreateBg
+  /// assets/images/account-create-bg.jpg
+  static const String imagesAccountCreateBg = "assets/images/account-create-bg.jpg";
 
   /// Assets for imagesLoginSide
   /// assets/images/login-side.jpg

@@ -276,8 +276,6 @@ extension Context on BuildContext {
 
   TextTheme get textTheme => Theme.of(this).textTheme;
 
-  Color get primaryColor => Theme.of(this).primaryColor;
-
   double get bottomViewInsets => MediaQuery.of(this).viewInsets.bottom;
 
   // Email validation
