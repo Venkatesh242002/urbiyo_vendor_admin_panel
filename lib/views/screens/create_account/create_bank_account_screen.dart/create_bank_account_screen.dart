@@ -16,7 +16,7 @@ class CreateBankAccountScreen extends StatelessWidget {
 
     return GetBuilder<BankController>(builder: (bankController) {
       return ResponsiveLayout(
-        desktop: addBankAccountScreen(context, bankController),
+        desktop: addBankAccountScreen(context, bankController, ownerFormKey),
         desktopOnly: true,
         mobile: const SizedBox.shrink(),
         tablet: const SizedBox.shrink(),
@@ -25,7 +25,7 @@ class CreateBankAccountScreen extends StatelessWidget {
   }
 
   Widget addBankAccountScreen(
-          BuildContext context, BankController bankController) =>
+          BuildContext context, BankController bankController, Key? formKey) =>
       Scaffold(
         appBar: AuthAppbar(
           isCreateOwnerProfileScreen: true,
@@ -48,6 +48,7 @@ class CreateBankAccountScreen extends StatelessWidget {
                 decoration: context.containerDecoration,
                 child: AddBankAccountForm(
                   bankController: bankController,
+                  formKey: formKey,
                 ),
               ),
             ),

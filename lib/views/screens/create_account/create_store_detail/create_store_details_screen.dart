@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import 'package:vlr/controllers/auth_controller.dart';
 import 'package:vlr/routes/app_routes.dart';
 import 'package:vlr/services/constants.dart';
-import 'package:vlr/views/base/custom_button.dart';
 import 'package:vlr/views/screens/auth_screens/component/auth_appbar.dart';
 import 'package:vlr/views/screens/create_account/create_store_detail/component/basic_info_form.dart';
 import 'package:vlr/views/screens/create_account/create_store_detail/component/contack_info_form.dart';

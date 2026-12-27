@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:vlr/routes/app_routes.dart';
+import 'package:vlr/views/screens/create_account/account_verificaton_status/account_verification_status.dart';
 import 'package:vlr/views/screens/create_account/create_bank_account_screen.dart/create_bank_account_screen.dart';
 import 'package:vlr/views/screens/create_account/create_store_detail/create_store_details_screen.dart';
 
@@ -34,6 +35,9 @@ class AppRouter {
         const CreateStoreDetailsScreen(),
     AppRoutes.createBankAccountScreen: (context) =>
         const CreateBankAccountScreen(),
+
+    AppRoutes.accountVerificationStatus: (context) =>
+        const AccountVerificationStatus(),
 
     // Dashboard
     AppRoutes.dashboard: (context) => DashboardScreen(),

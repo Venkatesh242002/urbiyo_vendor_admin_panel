@@ -98,7 +98,7 @@ class AddBankAccountForm extends StatelessWidget {
           sizedBoxHeight(height: 24),
           TwoButtonForm(backSaveChanges: () {
             navigate(
-                context: context, route: AppRoutes.createBankAccountScreen);
+                context: context, route: AppRoutes.accountVerificationStatus);
           })
         ],
       ),

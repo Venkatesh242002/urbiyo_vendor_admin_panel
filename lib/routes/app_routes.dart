@@ -11,6 +11,8 @@ class AppRoutes {
   static const String createOwnerProfile = '/create-owner-profile';
   static const String createStoreDetailsScreen = '/create-store-details';
   static const String createBankAccountScreen = '/create-bank-account';
+  static const String accountVerificationStatus =
+      '/account-verification-status';
 
   // Dashboard
   static const String dashboard = '/dashboard';
