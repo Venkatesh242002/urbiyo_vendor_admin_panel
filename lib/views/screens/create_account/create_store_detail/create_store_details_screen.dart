@@ -9,7 +9,6 @@ import 'package:vlr/views/screens/create_account/create_store_detail/component/c
 import 'package:vlr/views/screens/create_account/create_store_detail/component/store_address_from.dart';
 import 'package:vlr/views/screens/create_account/create_store_detail/component/store_location_form.dart';
 import 'package:vlr/views/screens/create_account/create_store_detail/component/store_media_form.dart';
-import 'package:vlr/views/utility/app_image.dart';
 import 'package:vlr/views/utility/responsive_layout.dart';
 import 'package:vlr/views/widget/container_with_heading/container_with_heading.dart';
 
