@@ -26,9 +26,11 @@ class RegisterScreen extends StatefulWidget {
 class _RegisterScreenState extends State<RegisterScreen> {
   final registerScreen = GlobalKey<FormState>();
   void registerSubmitFun() {
-    // navigate(
-    //                               context: context, page: DashboardScreen());
-    //                           FocusScope.of(context).unfocus();
+    navigate(
+      context: context,
+      route: AppRoutes.createOwnerProfile,
+    );
+    FocusScope.of(context).unfocus();
 
     if (registerScreen.currentState!.validate()) {
       // Call your AuthController
@@ -133,8 +135,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                                 // Business field.
                                 AppTextFieldWithHeading(
-                                  controller:
-                                      authController.businessNameController,
+                                  controller: authController
+                                      .storeBusinessNameController,
                                   labelText: "Business name",
                                   preFixWidget: Icon(
                                     Icons.storefront_sharp,

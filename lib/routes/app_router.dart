@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import 'package:vlr/routes/app_routes.dart';
+import 'package:vlr/views/screens/create_account/create_store_detail/create_store_details_screen.dart';
 
 import 'package:vlr/views/screens/splash_screen/splash_screen.dart';
 import 'package:vlr/views/screens/auth_screens/login_screen.dart';
@@ -26,8 +27,10 @@ class AppRouter {
     AppRoutes.forgotPassword: (context) =>
         const RoutePlaceholder(title: 'Forgot Password'),
 
-    // Seller onboarding
+    //! Seller onboarding
     AppRoutes.createOwnerProfile: (context) => const CreateOwnerProfileScreen(),
+    AppRoutes.createStoreDetailsScreen: (context) =>
+        const CreateStoreDetailsScreen(),
 
     // Dashboard
     AppRoutes.dashboard: (context) => DashboardScreen(),

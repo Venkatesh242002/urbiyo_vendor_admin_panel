@@ -1,5 +1,5 @@
-import 'dart:io';
-
+import 'package:flutter/foundation.dart';
+import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:get/instance_manager.dart';
 import 'package:image_picker/image_picker.dart';
@@ -11,77 +11,74 @@ import '../views/base/custom_toast.dart';
 
 export 'package:image_picker/image_picker.dart';
 
-class ServiceController {
+class ServiceController extends GetxController implements GetxService {
   final picker = ImagePicker();
 
-  Future<File?> pickImage(ImageSource source, BuildContext context) async {
-    XFile? pickedFile;
-    bool permission = false;
-    if (source == ImageSource.camera) {
-      permission = await Get.find<PermissionController>()
-          .getPermission(Permission.camera, context);
-    } else {
-      permission = Platform.isAndroid
-          ? true
-          : await Get.find<PermissionController>()
-              .getPermission(Permission.photos, context);
-    }
-    if (permission) {
-      pickedFile = await picker.pickImage(source: source, imageQuality: 25);
-    } else {
-      showCustomToast(msg: "User Denied Permission");
+  Future<XFile?> pickImage(
+    ImageSource source,
+    BuildContext context,
+  ) async {
+    bool permission = true;
+
+    // Browser handles its own image selection and permissions.
+    if (!kIsWeb) {
+      if (source == ImageSource.camera) {
+        permission = await Get.find<PermissionController>()
+            .getPermission(Permission.camera, context);
+      } else if (defaultTargetPlatform == TargetPlatform.iOS) {
+        permission = await Get.find<PermissionController>()
+            .getPermission(Permission.photos, context);
+      }
     }
 
-    if (pickedFile != null) {
-      return File(pickedFile.path);
+    if (!permission) {
+      showCustomToast(msg: 'User Denied Permission');
+      return null;
     }
-    return null;
+
+    try {
+      return await picker.pickImage(
+        source: source,
+        imageQuality: 25,
+      );
+    } catch (e) {
+      debugPrint('Image picking error: $e');
+      showCustomToast(msg: 'Unable to pick image');
+      return null;
+    }
   }
 
   Future<List<XFile>> getMultiImage() async {
-    final pickedFile = await picker.pickMultiImage(imageQuality: 25);
-    return pickedFile;
+    return await picker.pickMultiImage(imageQuality: 25);
   }
 
-  Future<DateTime> selectDate(context,
-      {DateTime? startData, DateTime? endDate}) async {
-    final DateTime? pickedDate = await showDatePicker(
-      context: context,
-      firstDate: DateTime.now(),
-      initialDate: startData ?? DateTime.now().add(const Duration(minutes: 1)),
-      lastDate: endDate ??
-          DateTime.now().add(
-            const Duration(days: 60),
-          ),
-    );
-    return pickedDate!;
-  }
+  Future<List<XFile>> getMultipleImages(
+    BuildContext context,
+  ) async {
+    bool permission = true;
 
-  // get
-  Future<List<File>> getMultipleImages(BuildContext context) async {
-    List<File> productImage = [];
-    bool permission = false;
-    permission = Platform.isAndroid
-        ? true
-        : await Get.find<PermissionController>()
-            .getPermission(Permission.photos, context);
-
-    if (permission) {
-      final picker = ImagePicker();
-      final List<XFile>? images = await picker.pickMultiImage(
-        limit: 5,
-      );
-      if (images != null && images.isNotEmpty) {
-        for (var image in images) {
-          productImage.add(File(image.path));
-        }
-      }
-    } else {
-      showCustomToast(
-          msg: "Please allow Permission", toastType: ToastType.error);
+    if (!kIsWeb && defaultTargetPlatform == TargetPlatform.iOS) {
+      permission = await Get.find<PermissionController>()
+          .getPermission(Permission.photos, context);
     }
 
-    return productImage;
+    if (!permission) {
+      showCustomToast(
+        msg: 'Please allow Permission',
+        toastType: ToastType.error,
+      );
+      return [];
+    }
+
+    try {
+      return await picker.pickMultiImage(
+        imageQuality: 25,
+        limit: 5,
+      );
+    } catch (e) {
+      debugPrint('Multiple image picking error: $e');
+      return [];
+    }
   }
 
   Future<String?> selectTime(BuildContext context) async {

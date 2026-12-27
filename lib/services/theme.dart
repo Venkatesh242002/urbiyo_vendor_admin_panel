@@ -127,6 +127,20 @@ extension AppThemeColors on BuildContext {
                 ),
               ],
       );
+  BoxDecoration get containerDecorationForImage => BoxDecoration(
+        color: primaryColorLight,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: borderColor),
+        boxShadow: isDarkTheme
+            ? const []
+            : [
+                BoxShadow(
+                  color: Colors.black.withValues(alpha: 0.04),
+                  blurRadius: 8,
+                  offset: const Offset(0, 2),
+                ),
+              ],
+      );
 
   BoxDecoration get outlinedContainerDecoration => BoxDecoration(
         color: surfaceColor,

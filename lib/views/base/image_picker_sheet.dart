@@ -1,5 +1,3 @@
-import 'dart:io';
-
 import 'package:material_ui/material_ui.dart';
 import 'package:google_fonts/google_fonts.dart';
 
@@ -49,7 +47,7 @@ class ShowImageOptions extends StatelessWidget {
               InkWell(
                 onTap: () async {
                   var navigator = Navigator.of(context);
-                  File? data = await ServiceController()
+                  XFile? data = await ServiceController()
                       .pickImage(ImageSource.gallery, context);
                   navigator.pop(data);
                 },
@@ -79,7 +77,7 @@ class ShowImageOptions extends StatelessWidget {
               InkWell(
                 onTap: () async {
                   var navigator = Navigator.of(context);
-                  File? data = await ServiceController()
+                  XFile? data = await ServiceController()
                       .pickImage(ImageSource.camera, context);
 
                   navigator.pop(data);

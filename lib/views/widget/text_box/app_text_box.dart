@@ -1,5 +1,7 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:vlr/services/constants.dart';
+import 'package:vlr/services/custom_text.dart';
 import 'package:vlr/services/input_decoration.dart';
 import 'package:vlr/services/theme.dart';
 
@@ -32,6 +34,8 @@ class AppTextFieldWithHeading extends StatefulWidget {
   final ValueChanged<String>? onChanged;
   final TextInputAction? textInputAction;
   final ValueChanged<String>? onFieldSubmitted;
+  final int? maxLength;
+  final bool showCharacterCount;
 
   const AppTextFieldWithHeading({
     super.key,
@@ -60,6 +64,8 @@ class AppTextFieldWithHeading extends StatefulWidget {
     this.borderRadius = 12.0,
     this.textInputAction,
     this.onFieldSubmitted,
+    this.maxLength,
+    this.showCharacterCount = true,
   });
 
   @override
@@ -166,13 +172,12 @@ class _AppTextFieldWithHeadingState extends State<AppTextFieldWithHeading> {
             children: [
               Flexible(
                 child: widget.headingWidget ??
-                    Text(
+                    CustomText(
                       widget.heading!,
-                      style: theme.textTheme.bodyMedium?.copyWith(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w600,
-                        color: colorScheme.onSurface,
-                      ),
+                      style: Helper(context)
+                          .textTheme
+                          .bodyLarge
+                          ?.copyWith(fontSize: 13),
                     ),
               ),
               if (widget.isRequired)
@@ -186,7 +191,7 @@ class _AppTextFieldWithHeadingState extends State<AppTextFieldWithHeading> {
                 ),
             ],
           ),
-          const SizedBox(height: 7),
+          const SizedBox(height: 4),
         ],
 
         TextFormField(
@@ -202,6 +207,36 @@ class _AppTextFieldWithHeadingState extends State<AppTextFieldWithHeading> {
           onChanged: widget.onChanged,
           style: inputStyle,
           cursorColor: colorScheme.primary,
+          // Character limit
+          maxLength: widget.maxLength,
+          maxLengthEnforcement: MaxLengthEnforcement.enforced,
+          // Character counter
+          buildCounter: widget.maxLength == null
+              ? null
+              : (
+                  context, {
+                  required int currentLength,
+                  required bool isFocused,
+                  required int? maxLength,
+                }) {
+                  if (!widget.showCharacterCount) {
+                    return const SizedBox.shrink();
+                  }
+
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 4, right: 4),
+                    child: Align(
+                      alignment: Alignment.centerRight,
+                      child: Text(
+                        '$currentLength / ${maxLength ?? widget.maxLength}',
+                        style: theme.textTheme.labelSmall?.copyWith(
+                          color: colorScheme.onSurfaceVariant,
+                          fontSize: 11,
+                        ),
+                      ),
+                    ),
+                  );
+                },
           decoration: CustomDecoration.inputDecoration(
             borderRadius: widget.borderRadius,
             suffix: suffixWidget,

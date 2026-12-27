@@ -1,6 +1,10 @@
+import 'dart:io';
+import 'dart:typed_data';
+
 import 'package:material_ui/material_ui.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_disposable.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
+import 'package:vlr/controllers/service_controller.dart';
 
 import '../data/models/response/user_model.dart';
 import '../data/repositories/auth_repo.dart';
@@ -27,13 +31,17 @@ class AuthController extends GetxController implements GetxService {
   TextEditingController firstNameController = TextEditingController();
   TextEditingController middleNameController = TextEditingController();
   TextEditingController lastNameController = TextEditingController();
-  TextEditingController businessNameController = TextEditingController();
   TextEditingController mobileController = TextEditingController();
   TextEditingController confirmPasswordController = TextEditingController();
   TextEditingController optController = TextEditingController();
 
   // owner profile
-  TextEditingController dateOfBirthController = TextEditingController();
+  TextEditingController ownerFirstNameController = TextEditingController();
+  TextEditingController ownerMiddleNameController = TextEditingController();
+  TextEditingController ownerLastNameController = TextEditingController();
+  TextEditingController ownerDateOfBirthController = TextEditingController();
+  TextEditingController ownerEmailController = TextEditingController();
+  TextEditingController ownerMobileController = TextEditingController();
 
   String? selectedGender;
 
@@ -118,6 +126,32 @@ class AuthController extends GetxController implements GetxService {
     aadhaarBackError = null;
     update();
   }
+
+  //! store details
+  TextEditingController storeBusinessNameController = TextEditingController();
+  TextEditingController storeDescriptionController = TextEditingController();
+  TextEditingController storeEmailController = TextEditingController();
+  TextEditingController storeMobileController = TextEditingController();
+  TextEditingController storeAddressController = TextEditingController();
+  TextEditingController storeCityController = TextEditingController();
+  TextEditingController storeStateController = TextEditingController();
+  TextEditingController storePincodeController = TextEditingController();
+
+  XFile? storeBannerImage;
+  Uint8List? storeBannerImageBytes;
+
+  XFile? storeLogoImage;
+  Uint8List? storeLogoImageBytes;
+
+  void updateImages(XFile? image) {
+    storeBannerImage = image;
+    update();
+  }
+
+  double? storeLatitude;
+  double? storeLongitude;
+
+  //! Store Details
 
   // Future<ResponseModel> generatedOtp({required String phone}) async {
   //   log('----------- generatedOtp Called ----------');
@@ -250,7 +284,7 @@ class AuthController extends GetxController implements GetxService {
     passwordController.dispose();
     firstNameController.dispose();
     lastNameController.dispose();
-    businessNameController.dispose();
+    storeBusinessNameController.dispose();
     mobileController.dispose();
     confirmPasswordController.dispose();
     optController.dispose();

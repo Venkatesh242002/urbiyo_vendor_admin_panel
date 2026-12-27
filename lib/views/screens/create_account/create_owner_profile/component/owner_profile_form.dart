@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:get/state_manager.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vlr/controllers/auth_controller.dart';
+import 'package:vlr/routes/app_routes.dart';
 import 'package:vlr/services/constants.dart';
 import 'package:vlr/services/custom_text.dart';
 import 'package:vlr/services/extensions.dart';
@@ -20,26 +21,6 @@ class OwnerProfileFrom extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return GetBuilder<AuthController>(builder: (authController) {
-      void saveOwnerProfile(AuthController authController) {
-        if (authController.selectedGender == null) {
-          showToast(message: 'Please select gender');
-          return;
-        }
-
-        if (authController.aadhaarFrontFile == null) {
-          showToast(message: 'Please upload Aadhaar front image');
-          return;
-        }
-
-        if (authController.aadhaarBackFile == null) {
-          showToast(message: 'Please upload Aadhaar back image');
-          return;
-        }
-
-        // Validate remaining form fields.
-        // Continue with API submission.
-      }
-
       return SingleChildScrollView(
         child: Form(
           key: formKey,
@@ -188,7 +169,30 @@ class OwnerProfileFrom extends StatelessWidget {
                     child: CustomButton(
                       height: 40,
                       onTap: () {
-                        pop(context);
+                        navigate(
+                            context: context,
+                            route: AppRoutes.createStoreDetailsScreen);
+                        if (authController.selectedGender == null) {
+                          showToast(message: 'Please select gender');
+                          return;
+                        }
+
+                        if (authController.aadhaarFrontFile == null) {
+                          showToast(
+                              message: 'Please upload Aadhaar front image');
+                          return;
+                        }
+
+                        if (authController.aadhaarBackFile == null) {
+                          showToast(
+                              message: 'Please upload Aadhaar back image');
+                          return;
+                        }
+                        navigate(
+                            context: context,
+                            route: AppRoutes.createStoreDetailsScreen);
+                        // Validate remaining form fields.
+                        // Continue with API submission.
                       },
                       title: "Save & Continue",
                       borderColor: context.primaryColor,
@@ -207,7 +211,8 @@ class OwnerProfileFrom extends StatelessWidget {
       AuthController authController, BuildContext context) {
     return AppTextFieldWithHeading(
       controller: authController.emailController,
-      labelText: "Email",
+      heading: "Email",
+      hindText: "Enter your email",
       preFixWidget: Icon(
         Icons.email_outlined,
         color: context.greyTheme,
@@ -223,7 +228,8 @@ class OwnerProfileFrom extends StatelessWidget {
       AuthController authController, BuildContext context) {
     return AppTextFieldWithHeading(
       controller: authController.emailController,
-      labelText: "Mobile Number",
+      heading: "Mobile Number",
+      hindText: "Enter your mobile number",
       preFixWidget: Padding(
         padding: const EdgeInsets.all(10.0),
         child: Row(
@@ -262,14 +268,15 @@ class OwnerProfileFrom extends StatelessWidget {
   Widget lastName(AuthController authController, BuildContext context) {
     return AppTextFieldWithHeading(
       controller: authController.lastNameController,
-      labelText: "Last Name",
+      heading: "Last Name",
+      hindText: "Enter your last name",
       preFixWidget: Icon(
         Icons.person_outline,
         color: context.greyTheme,
       ),
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return "Enter you Last Name";
+          return "Please enter your Last Name";
         }
         return null;
       },
@@ -279,14 +286,15 @@ class OwnerProfileFrom extends StatelessWidget {
   Widget middleName(AuthController authController, BuildContext context) {
     return AppTextFieldWithHeading(
       controller: authController.firstNameController,
-      labelText: "Middle Name",
+      heading: "Middle Name",
+      hindText: "Enter your middle name",
       preFixWidget: Icon(
         Icons.person_outline,
         color: context.greyTheme,
       ),
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return "Enter you Middle name";
+          return "Please enter your Middle name";
         }
         return null;
       },
@@ -297,14 +305,15 @@ class OwnerProfileFrom extends StatelessWidget {
       AuthController authController, BuildContext context) {
     return AppTextFieldWithHeading(
       controller: authController.firstNameController,
-      labelText: "First Name",
+      heading: "First Name",
+      hindText: "Enter your first name",
       preFixWidget: Icon(
         Icons.person_outline,
         color: context.greyTheme,
       ),
       validator: (value) {
         if (value == null || value.isEmpty) {
-          return "Enter you first name";
+          return "Please enter your first name";
         }
         return null;
       },
@@ -316,8 +325,9 @@ class OwnerProfileFrom extends StatelessWidget {
     BuildContext context,
   ) {
     return AppTextFieldWithHeading(
-      controller: authController.dateOfBirthController,
-      labelText: "Date of Birth",
+      controller: authController.ownerDateOfBirthController,
+      heading: "Date of Birth",
+      hindText: "Enter your date of birth",
       preFixWidget: Icon(
         Icons.calendar_today_outlined,
         color: context.greyTheme,
@@ -346,7 +356,7 @@ class OwnerProfileFrom extends StatelessWidget {
               '${selectedDate.month.toString().padLeft(2, '0')}/'
               '${selectedDate.year}';
 
-          authController.dateOfBirthController.text = formattedDate;
+          authController.ownerDateOfBirthController.text = formattedDate;
         }
       },
       validator: (value) {
@@ -368,6 +378,11 @@ Widget genderSelector(
   return Column(
     crossAxisAlignment: CrossAxisAlignment.start,
     children: [
+      CustomText(
+        "Gender",
+        style: Helper(context).textTheme.bodyLarge?.copyWith(fontSize: 13),
+      ),
+      sizedBoxHeight(height: 4),
       Wrap(
         spacing: 8,
         runSpacing: 8,
