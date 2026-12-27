@@ -1,17 +1,17 @@
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:vlr/controllers/auth_controller.dart';
+import 'package:vlr/controllers/business_onboarding_controller.dart';
 import 'package:vlr/controllers/service_controller.dart';
 import 'package:vlr/services/constants.dart';
 import 'package:vlr/services/custom_text.dart';
 import 'package:vlr/services/theme.dart';
 
 class StoreMediaForm extends StatelessWidget {
-  final AuthController authController;
+  final BusinessOnBoardingController busOnBoaController;
 
   const StoreMediaForm({
     super.key,
-    required this.authController,
+    required this.busOnBoaController,
   });
 
   @override
@@ -34,7 +34,7 @@ class StoreMediaForm extends StatelessWidget {
                   width: 620,
                   clipBehavior: Clip.antiAlias,
                   decoration: context.containerDecorationForImage,
-                  child: authController.storeBannerImageBytes == null
+                  child: busOnBoaController.storeBannerImageBytes == null
                       ? Column(
                           mainAxisAlignment: MainAxisAlignment.center,
                           children: [
@@ -53,7 +53,7 @@ class StoreMediaForm extends StatelessWidget {
                           ],
                         )
                       : Image.memory(
-                          authController.storeBannerImageBytes!,
+                          busOnBoaController.storeBannerImageBytes!,
                           fit: BoxFit.cover,
                           width: double.infinity,
                           height: double.infinity,
@@ -64,8 +64,8 @@ class StoreMediaForm extends StatelessWidget {
                   top: 8,
                   child: GestureDetector(
                     onTap: () {
-                      authController.storeBannerImageBytes = null;
-                      authController.update();
+                      busOnBoaController.storeBannerImageBytes = null;
+                      busOnBoaController.update();
                     },
                     child: CircleAvatar(
                       radius: 24,
@@ -87,8 +87,8 @@ class StoreMediaForm extends StatelessWidget {
 
                     final bytes = await image.readAsBytes();
 
-                    authController.storeBannerImage = image;
-                    authController.storeBannerImageBytes = bytes;
+                    busOnBoaController.storeBannerImage = image;
+                    busOnBoaController.storeBannerImageBytes = bytes;
 
                     serviceController.update();
                   }),
@@ -116,7 +116,7 @@ class StoreMediaForm extends StatelessWidget {
                     width: 192,
                     clipBehavior: Clip.antiAlias,
                     decoration: context.containerDecorationForImage,
-                    child: authController.storeLogoImageBytes == null
+                    child: busOnBoaController.storeLogoImageBytes == null
                         ? Column(
                             mainAxisAlignment: MainAxisAlignment.center,
                             children: [
@@ -131,7 +131,7 @@ class StoreMediaForm extends StatelessWidget {
                             ],
                           )
                         : Image.memory(
-                            authController.storeLogoImageBytes!,
+                            busOnBoaController.storeLogoImageBytes!,
                             fit: BoxFit.cover,
                             width: double.infinity,
                             height: double.infinity,
@@ -151,8 +151,8 @@ class StoreMediaForm extends StatelessWidget {
 
                       final bytes = await image.readAsBytes();
 
-                      authController.storeLogoImage = image;
-                      authController.storeLogoImageBytes = bytes;
+                      busOnBoaController.storeLogoImage = image;
+                      busOnBoaController.storeLogoImageBytes = bytes;
 
                       serviceController.update();
                     }),

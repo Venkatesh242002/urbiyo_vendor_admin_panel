@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:get/get.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vlr/controllers/auth_controller.dart';
+import 'package:vlr/controllers/business_onboarding_controller.dart';
 import 'package:vlr/routes/app_routes.dart';
 import 'package:vlr/services/constants.dart';
 import 'package:vlr/services/custom_text.dart';
@@ -134,18 +135,21 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 sizedBoxHeight(height: 24),
 
                                 // Business field.
-                                AppTextFieldWithHeading(
-                                  controller: authController
-                                      .storeBusinessNameController,
-                                  labelText: "Business name",
-                                  preFixWidget: Icon(
-                                    Icons.storefront_sharp,
-                                    color: context.greyTheme,
-                                    size: 20,
-                                  ),
-                                  validator: (value) => context.validateField(
-                                      value, "Business name"),
-                                ),
+                                GetBuilder<BusinessOnBoardingController>(
+                                    builder: (businessOnBoardingController) {
+                                  return AppTextFieldWithHeading(
+                                    controller: businessOnBoardingController
+                                        .storeBusinessNameController,
+                                    labelText: "Business name",
+                                    preFixWidget: Icon(
+                                      Icons.storefront_sharp,
+                                      color: context.greyTheme,
+                                      size: 20,
+                                    ),
+                                    validator: (value) => context.validateField(
+                                        value, "Business name"),
+                                  );
+                                }),
                                 const SizedBox(height: 16),
 
                                 // Email field.

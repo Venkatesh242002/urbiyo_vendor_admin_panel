@@ -3,15 +3,14 @@ import 'package:material_ui/material_ui.dart';
 import 'package:flutter_map/flutter_map.dart';
 import 'package:latlong2/latlong.dart';
 import 'package:geolocator/geolocator.dart';
-
-import 'package:vlr/controllers/auth_controller.dart';
+import 'package:vlr/controllers/business_onboarding_controller.dart';
 
 class StoreLocationForm extends StatefulWidget {
-  final AuthController authController;
+  final BusinessOnBoardingController busOnBoaController;
 
   const StoreLocationForm({
     super.key,
-    required this.authController,
+    required this.busOnBoaController,
   });
 
   @override
@@ -36,8 +35,8 @@ class _StoreLocationFormState extends State<StoreLocationForm> {
 
     _mapController = MapController();
 
-    final lat = widget.authController.storeLatitude;
-    final lng = widget.authController.storeLongitude;
+    final lat = widget.busOnBoaController.storeLatitude;
+    final lng = widget.busOnBoaController.storeLongitude;
 
     if (lat != null && lng != null) {
       _selectedLocation = LatLng(lat, lng);
@@ -49,10 +48,10 @@ class _StoreLocationFormState extends State<StoreLocationForm> {
       _selectedLocation = location;
     });
 
-    widget.authController.storeLatitude = location.latitude;
-    widget.authController.storeLongitude = location.longitude;
+    widget.busOnBoaController.storeLatitude = location.latitude;
+    widget.busOnBoaController.storeLongitude = location.longitude;
 
-    widget.authController.update();
+    widget.busOnBoaController.update();
 
     if (moveMap) {
       _mapController.move(location, 16);

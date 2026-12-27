@@ -1,6 +1,6 @@
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:vlr/controllers/auth_controller.dart';
+import 'package:vlr/controllers/business_onboarding_controller.dart';
 import 'package:vlr/routes/app_routes.dart';
 import 'package:vlr/services/constants.dart';
 import 'package:vlr/views/screens/auth_screens/component/auth_appbar.dart';
@@ -39,7 +39,8 @@ class _CreateStoreDetailsScreenState extends State<CreateStoreDetailsScreen> {
         body: SingleChildScrollView(
           child: Padding(
             padding: AppConstants.screenPadding,
-            child: GetBuilder<AuthController>(builder: (authController) {
+            child: GetBuilder<BusinessOnBoardingController>(
+                builder: (busOnBoaController) {
               return Row(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
@@ -47,9 +48,11 @@ class _CreateStoreDetailsScreenState extends State<CreateStoreDetailsScreen> {
                       flex: 3,
                       child: Column(
                         children: [
-                          basicInfoSection(authController: authController),
+                          basicInfoSection(
+                              busOnBoaController: busOnBoaController),
                           sizedBoxHeight(height: 16),
-                          storeMediaSection(authController: authController),
+                          storeMediaSection(
+                              busOnBoaController: busOnBoaController),
                         ],
                       )),
                   sizedBoxWidth(width: 24),
@@ -58,11 +61,13 @@ class _CreateStoreDetailsScreenState extends State<CreateStoreDetailsScreen> {
                       child: Column(
                         children: [
                           contactInformationSection(
-                              authController: authController),
+                              busOnBoaController: busOnBoaController),
                           sizedBoxHeight(height: 16),
-                          storeAddressSection(authController: authController),
+                          storeAddressSection(
+                              busOnBoaController: busOnBoaController),
                           sizedBoxHeight(height: 16),
-                          storeLocationSection(authController: authController),
+                          storeLocationSection(
+                              busOnBoaController: busOnBoaController),
                           sizedBoxHeight(height: 16),
                           TwoButtonForm(backSaveChanges: () {
                             navigate(
@@ -79,47 +84,47 @@ class _CreateStoreDetailsScreenState extends State<CreateStoreDetailsScreen> {
       );
 
   ContainerWithHeading storeLocationSection(
-      {required AuthController authController}) {
+      {required BusinessOnBoardingController busOnBoaController}) {
     return ContainerWithHeading(
         iconData: Icons.map_outlined,
         heading: "Store Location",
         body: StoreLocationForm(
-          authController: authController,
+          busOnBoaController: busOnBoaController,
         ));
   }
 
   ContainerWithHeading storeMediaSection(
-      {required AuthController authController}) {
+      {required BusinessOnBoardingController busOnBoaController}) {
     return ContainerWithHeading(
         iconData: Icons.photo_library_outlined,
         heading: "Store Media",
         body: StoreMediaForm(
-          authController: authController,
+          busOnBoaController: busOnBoaController,
         ));
   }
 
   ContainerWithHeading storeAddressSection(
-      {required AuthController authController}) {
+      {required BusinessOnBoardingController busOnBoaController}) {
     return ContainerWithHeading(
         iconData: Icons.location_on_outlined,
         heading: "Store Address",
         body: StoreAddressForm(
-          authController: authController,
+          busOnBoaController: busOnBoaController,
         ));
   }
 
   ContainerWithHeading contactInformationSection(
-      {required AuthController authController}) {
+      {required BusinessOnBoardingController busOnBoaController}) {
     return ContainerWithHeading(
         iconData: Icons.call_outlined,
         heading: "Contact Information",
         body: ContactInfoForm(
-          authController: authController,
+          busOnBoaController: busOnBoaController,
         ));
   }
 
   ContainerWithHeading basicInfoSection(
-      {required AuthController authController}) {
+      {required BusinessOnBoardingController busOnBoaController}) {
     return ContainerWithHeading(
         iconData: Icons.storefront_outlined,
         heading: "Basic information",

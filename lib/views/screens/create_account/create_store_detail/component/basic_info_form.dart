@@ -1,6 +1,7 @@
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vlr/controllers/auth_controller.dart';
+import 'package:vlr/controllers/business_onboarding_controller.dart';
 import 'package:vlr/services/constants.dart';
 import 'package:vlr/views/widget/text_box/app_text_box.dart';
 
@@ -11,12 +12,13 @@ class BasicInfoForm extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthController>(builder: (authController) {
+    return GetBuilder<BusinessOnBoardingController>(
+        builder: (busOnBoaController) {
       return Column(
         children: [
-          businessNameTextBox(authController, context),
+          businessNameTextBox(busOnBoaController, context),
           sizedBoxHeight(height: 16),
-          descriptionNameTextBox(authController, context),
+          descriptionNameTextBox(busOnBoaController, context),
         ],
       );
     });
@@ -24,9 +26,9 @@ class BasicInfoForm extends StatelessWidget {
 }
 
 AppTextFieldWithHeading businessNameTextBox(
-    AuthController authController, BuildContext context) {
+    BusinessOnBoardingController busOnBoaController, BuildContext context) {
   return AppTextFieldWithHeading(
-    controller: authController.storeBusinessNameController,
+    controller: busOnBoaController.storeBusinessNameController,
     heading: "Business Name",
     hindText: "Enter your business name",
     validator: (value) {
@@ -39,9 +41,9 @@ AppTextFieldWithHeading businessNameTextBox(
 }
 
 AppTextFieldWithHeading descriptionNameTextBox(
-    AuthController authController, BuildContext context) {
+    BusinessOnBoardingController busOnBoaController, BuildContext context) {
   return AppTextFieldWithHeading(
-    controller: authController.storeDescriptionController,
+    controller: busOnBoaController.storeDescriptionController,
     heading: "Description",
     hindText: "Tell us about your business",
     maxLines: 4,

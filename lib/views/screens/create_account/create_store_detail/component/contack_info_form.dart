@@ -1,6 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:vlr/controllers/auth_controller.dart';
+import 'package:vlr/controllers/business_onboarding_controller.dart';
 import 'package:vlr/services/constants.dart';
 import 'package:vlr/services/custom_text.dart';
 import 'package:vlr/services/extensions.dart';
@@ -8,10 +8,10 @@ import 'package:vlr/services/theme.dart';
 import 'package:vlr/views/widget/text_box/app_text_box.dart';
 
 class ContactInfoForm extends StatelessWidget {
-  final AuthController authController;
+  final BusinessOnBoardingController busOnBoaController;
   const ContactInfoForm({
     super.key,
-    required this.authController,
+    required this.busOnBoaController,
   });
 
   @override
@@ -30,7 +30,7 @@ class ContactInfoForm extends StatelessWidget {
 
   AppTextFieldWithHeading storeMobileNoTextbox(BuildContext context) {
     return AppTextFieldWithHeading(
-      controller: authController.middleNameController,
+      controller: busOnBoaController.storeMobileController,
       heading: "Mobile Number",
       hindText: "Please enter your mobile number",
       preFixWidget: Padding(
@@ -70,7 +70,7 @@ class ContactInfoForm extends StatelessWidget {
 
   AppTextFieldWithHeading storeEmailTextbox(BuildContext context) {
     return AppTextFieldWithHeading(
-      controller: authController.emailController,
+      controller: busOnBoaController.storeEmailController,
       heading: "Email",
       hindText: "Please enter your email",
       preFixWidget: Icon(

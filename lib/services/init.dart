@@ -4,6 +4,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:vlr/controllers/auth_controller.dart';
 import 'package:vlr/controllers/bank_controller.dart';
 import 'package:vlr/controllers/basic_controller.dart';
+import 'package:vlr/controllers/business_onboarding_controller.dart';
 import 'package:vlr/controllers/dashboard_controller.dart';
 import 'package:vlr/controllers/service_controller.dart';
 
@@ -38,6 +39,7 @@ class Init {
       Get.lazyPut(() => BasicController(basicRepo: Get.find()));
       Get.lazyPut(() => ServiceController());
       Get.lazyPut(() => BankController());
+      Get.lazyPut(() => BusinessOnBoardingController());
     } catch (e) {
       log('---- ${e.toString()} ----', name: "ERROR AT initialize()");
     }

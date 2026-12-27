@@ -2,6 +2,7 @@ import 'package:flutter/services.dart';
 import 'package:get/state_manager.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:vlr/controllers/auth_controller.dart';
+import 'package:vlr/controllers/business_onboarding_controller.dart';
 import 'package:vlr/routes/app_routes.dart';
 import 'package:vlr/services/constants.dart';
 import 'package:vlr/services/custom_text.dart';
@@ -20,7 +21,8 @@ class OwnerProfileFrom extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return GetBuilder<AuthController>(builder: (authController) {
+    return GetBuilder<BusinessOnBoardingController>(
+        builder: (businOnBoradingController) {
       return SingleChildScrollView(
         child: Form(
           key: formKey,
@@ -63,31 +65,36 @@ class OwnerProfileFrom extends StatelessWidget {
               Row(
                 children: [
                   Expanded(
-                    child: firsName(authController, context),
+                    child: firsName(businOnBoradingController, context),
                   ),
                   sizedBoxWidth(width: 8),
-                  Expanded(child: middleName(authController, context)),
+                  Expanded(
+                      child: middleName(businOnBoradingController, context)),
                   sizedBoxWidth(width: 8),
-                  Expanded(child: lastName(authController, context)),
+                  Expanded(child: lastName(businOnBoradingController, context)),
                 ],
               ),
               sizedBoxHeight(height: 16),
               Row(
                 children: [
-                  Expanded(child: mobileNumberTextBox(authController, context)),
+                  Expanded(
+                      child: mobileNumberTextBox(
+                          businOnBoradingController, context)),
                   sizedBoxWidth(width: 16),
                   // Email field.
-                  Expanded(child: emailTextbox(authController, context)),
+                  Expanded(
+                      child: emailTextbox(businOnBoradingController, context)),
                 ],
               ),
               sizedBoxHeight(height: 16),
               Row(
                 children: [
-                  Expanded(child: dateOfBirth(authController, context)),
+                  Expanded(
+                      child: dateOfBirth(businOnBoradingController, context)),
                   sizedBoxWidth(width: 16),
                   // select gendor
                   Expanded(
-                    child: genderSelector(authController, context),
+                    child: genderSelector(businOnBoradingController, context),
                   ),
                 ],
               )
@@ -110,19 +117,19 @@ class OwnerProfileFrom extends StatelessWidget {
                       final frontUpload = AadhaarImageUploadCard(
                         title: 'Front Side',
                         subtitle: 'Photo, name and Aadhaar number',
-                        file: authController.aadhaarFrontFile,
-                        error: authController.aadhaarFrontError,
-                        onPick: authController.pickAadhaarFront,
-                        onRemove: authController.removeAadhaarFront,
+                        file: businOnBoradingController.aadhaarFrontFile,
+                        error: businOnBoradingController.aadhaarFrontError,
+                        onPick: businOnBoradingController.pickAadhaarFront,
+                        onRemove: businOnBoradingController.removeAadhaarFront,
                       );
 
                       final backUpload = AadhaarImageUploadCard(
                         title: 'Back Side',
                         subtitle: 'Address and other details',
-                        file: authController.aadhaarBackFile,
-                        error: authController.aadhaarBackError,
-                        onPick: authController.pickAadhaarBack,
-                        onRemove: authController.removeAadhaarBack,
+                        file: businOnBoradingController.aadhaarBackFile,
+                        error: businOnBoradingController.aadhaarBackError,
+                        onPick: businOnBoradingController.pickAadhaarBack,
+                        onRemove: businOnBoradingController.removeAadhaarBack,
                       );
 
                       if (constraints.maxWidth >= 700) {
@@ -172,18 +179,19 @@ class OwnerProfileFrom extends StatelessWidget {
                         navigate(
                             context: context,
                             route: AppRoutes.createStoreDetailsScreen);
-                        if (authController.selectedGender == null) {
+                        if (businOnBoradingController.selectedGender == null) {
                           showToast(message: 'Please select gender');
                           return;
                         }
 
-                        if (authController.aadhaarFrontFile == null) {
+                        if (businOnBoradingController.aadhaarFrontFile ==
+                            null) {
                           showToast(
                               message: 'Please upload Aadhaar front image');
                           return;
                         }
 
-                        if (authController.aadhaarBackFile == null) {
+                        if (businOnBoradingController.aadhaarBackFile == null) {
                           showToast(
                               message: 'Please upload Aadhaar back image');
                           return;
@@ -208,9 +216,10 @@ class OwnerProfileFrom extends StatelessWidget {
   }
 
   AppTextFieldWithHeading emailTextbox(
-      AuthController authController, BuildContext context) {
+      BusinessOnBoardingController businOnBoradingController,
+      BuildContext context) {
     return AppTextFieldWithHeading(
-      controller: authController.emailController,
+      controller: businOnBoradingController.ownerEmailController,
       heading: "Email",
       hindText: "Enter your email",
       preFixWidget: Icon(
@@ -225,9 +234,10 @@ class OwnerProfileFrom extends StatelessWidget {
   }
 
   AppTextFieldWithHeading mobileNumberTextBox(
-      AuthController authController, BuildContext context) {
+      BusinessOnBoardingController businOnBoradingController,
+      BuildContext context) {
     return AppTextFieldWithHeading(
-      controller: authController.emailController,
+      controller: businOnBoradingController.ownerMobileController,
       heading: "Mobile Number",
       hindText: "Enter your mobile number",
       preFixWidget: Padding(
@@ -265,9 +275,10 @@ class OwnerProfileFrom extends StatelessWidget {
     );
   }
 
-  Widget lastName(AuthController authController, BuildContext context) {
+  Widget lastName(BusinessOnBoardingController businOnBoradingController,
+      BuildContext context) {
     return AppTextFieldWithHeading(
-      controller: authController.lastNameController,
+      controller: businOnBoradingController.ownerLastNameController,
       heading: "Last Name",
       hindText: "Enter your last name",
       preFixWidget: Icon(
@@ -283,9 +294,10 @@ class OwnerProfileFrom extends StatelessWidget {
     );
   }
 
-  Widget middleName(AuthController authController, BuildContext context) {
+  Widget middleName(BusinessOnBoardingController businOnBoradingController,
+      BuildContext context) {
     return AppTextFieldWithHeading(
-      controller: authController.firstNameController,
+      controller: businOnBoradingController.ownerMiddleNameController,
       heading: "Middle Name",
       hindText: "Enter your middle name",
       preFixWidget: Icon(
@@ -302,9 +314,10 @@ class OwnerProfileFrom extends StatelessWidget {
   }
 
   AppTextFieldWithHeading firsName(
-      AuthController authController, BuildContext context) {
+      BusinessOnBoardingController businOnBoradingController,
+      BuildContext context) {
     return AppTextFieldWithHeading(
-      controller: authController.firstNameController,
+      controller: businOnBoradingController.ownerFirstNameController,
       heading: "First Name",
       hindText: "Enter your first name",
       preFixWidget: Icon(
@@ -321,11 +334,11 @@ class OwnerProfileFrom extends StatelessWidget {
   }
 
   AppTextFieldWithHeading dateOfBirth(
-    AuthController authController,
+    BusinessOnBoardingController businOnBoradingController,
     BuildContext context,
   ) {
     return AppTextFieldWithHeading(
-      controller: authController.ownerDateOfBirthController,
+      controller: businOnBoradingController.ownerDateOfBirthController,
       heading: "Date of Birth",
       hindText: "Enter your date of birth",
       preFixWidget: Icon(
@@ -356,7 +369,8 @@ class OwnerProfileFrom extends StatelessWidget {
               '${selectedDate.month.toString().padLeft(2, '0')}/'
               '${selectedDate.year}';
 
-          authController.ownerDateOfBirthController.text = formattedDate;
+          businOnBoradingController.ownerDateOfBirthController.text =
+              formattedDate;
         }
       },
       validator: (value) {
@@ -370,7 +384,7 @@ class OwnerProfileFrom extends StatelessWidget {
 }
 
 Widget genderSelector(
-  AuthController authController,
+  BusinessOnBoardingController businOnBoradingController,
   BuildContext context,
 ) {
   final genders = ['Male', 'Female', 'Other'];
@@ -387,10 +401,10 @@ Widget genderSelector(
         spacing: 8,
         runSpacing: 8,
         children: genders.map((gender) {
-          final selected = authController.selectedGender == gender;
+          final selected = businOnBoradingController.selectedGender == gender;
 
           return InkWell(
-            onTap: () => authController.selectGender(gender),
+            onTap: () => businOnBoradingController.selectGender(gender),
             borderRadius: BorderRadius.circular(10),
             child: AnimatedContainer(
               duration: const Duration(milliseconds: 180),

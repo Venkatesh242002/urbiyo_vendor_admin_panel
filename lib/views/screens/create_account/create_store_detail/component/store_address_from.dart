@@ -1,29 +1,29 @@
 import 'package:flutter/services.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:vlr/controllers/auth_controller.dart';
+import 'package:vlr/controllers/business_onboarding_controller.dart';
 import 'package:vlr/services/constants.dart';
 import 'package:vlr/views/widget/text_box/app_text_box.dart';
 
 class StoreAddressForm extends StatelessWidget {
-  final AuthController authController;
+  final BusinessOnBoardingController busOnBoaController;
   const StoreAddressForm({
     super.key,
-    required this.authController,
+    required this.busOnBoaController,
   });
 
   @override
   Widget build(BuildContext context) {
     return Column(
       children: [
-        businessAddressTextBox(authController, context),
+        businessAddressTextBox(busOnBoaController, context),
         sizedBoxHeight(height: 16),
         Row(
           children: [
-            Expanded(child: businessCityTextBox(authController, context)),
+            Expanded(child: businessCityTextBox(busOnBoaController, context)),
             sizedBoxWidth(width: 16),
-            Expanded(child: businessStateTextBox(authController, context)),
+            Expanded(child: businessStateTextBox(busOnBoaController, context)),
             sizedBoxWidth(width: 16),
-            Expanded(child: businessPinCodeTextBox(authController, context))
+            Expanded(child: businessPinCodeTextBox(busOnBoaController, context))
           ],
         )
       ],
@@ -32,9 +32,9 @@ class StoreAddressForm extends StatelessWidget {
 }
 
 AppTextFieldWithHeading businessAddressTextBox(
-    AuthController authController, BuildContext context) {
+    BusinessOnBoardingController busOnBoaController, BuildContext context) {
   return AppTextFieldWithHeading(
-    controller: authController.storeAddressController,
+    controller: busOnBoaController.storeAddressController,
     heading: "Address",
     hindText: "Enter your address",
     maxLines: 2,
@@ -49,9 +49,9 @@ AppTextFieldWithHeading businessAddressTextBox(
 }
 
 AppTextFieldWithHeading businessCityTextBox(
-    AuthController authController, BuildContext context) {
+    BusinessOnBoardingController busOnBoaController, BuildContext context) {
   return AppTextFieldWithHeading(
-    controller: authController.storeCityController,
+    controller: busOnBoaController.storeCityController,
     heading: "City",
     hindText: "Enter your city",
     validator: (value) {
@@ -64,9 +64,9 @@ AppTextFieldWithHeading businessCityTextBox(
 }
 
 AppTextFieldWithHeading businessStateTextBox(
-    AuthController authController, BuildContext context) {
+    BusinessOnBoardingController busOnBoaController, BuildContext context) {
   return AppTextFieldWithHeading(
-    controller: authController.storeStateController,
+    controller: busOnBoaController.storeStateController,
     heading: "State",
     hindText: "Enter your state",
     validator: (value) {
@@ -79,9 +79,9 @@ AppTextFieldWithHeading businessStateTextBox(
 }
 
 AppTextFieldWithHeading businessPinCodeTextBox(
-    AuthController authController, BuildContext context) {
+    BusinessOnBoardingController busOnBoaController, BuildContext context) {
   return AppTextFieldWithHeading(
-    controller: authController.storePincodeController,
+    controller: busOnBoaController.storePincodeController,
     heading: "Pincode",
     hindText: "Enter your pincode",
     keyboardType: TextInputType.phone,
