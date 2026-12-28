@@ -130,6 +130,10 @@ class BusinessOnBoardingController extends GetxController
   double? storeLatitude;
   double? storeLongitude;
 
+  bool verificationCurrentStatusPending = false;
+  bool verificationCurrentStatusRejected = false;
+  bool verificationCurrentStatusSuccess = true;
+
   //! Store Details
 
   // Future<ResponseModel> generatedOtp({required String phone}) async {

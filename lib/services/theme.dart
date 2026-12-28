@@ -10,6 +10,7 @@ import 'package:google_fonts/google_fonts.dart';
 const Color primaryOrange = Color(0xFFC2410C);
 const Color darkOrange = Color(0xFF9A3412);
 const Color softOrange = Color(0xFFFFEDD5);
+const Color softOrange2 = Color(0xFFFFF0E8);
 const Color paleCream = Color(0xFFFFF7ED);
 const Color navyColor = Color(0xFF172033);
 const Color amberColor = Color(0xFFF59E0B);
@@ -39,6 +40,8 @@ extension AppThemeColors on BuildContext {
 
   Color get primaryColorLight =>
       isDarkTheme ? const Color(0xFF4A2818) : softOrange;
+  Color get primaryColorLight2 =>
+      isDarkTheme ? const Color(0xFF4A2818) : softOrange2;
 
   // Backgrounds and surfaces
   Color get appBackground => isDarkTheme ? const Color(0xFF0F172A) : paleCream;
@@ -100,6 +103,8 @@ extension AppThemeColors on BuildContext {
 
   Color get greyTheme =>
       isDarkTheme ? const Color(0xFF94A3B8) : const Color(0xFF8A9099);
+  Color get greyTheme1 =>
+      isDarkTheme ? const Color(0xFF637389) : const Color(0xFF8A9099);
 
   Color get greyText =>
       isDarkTheme ? const Color(0xFF94A3B8) : const Color(0xFF687282);
@@ -128,7 +133,7 @@ extension AppThemeColors on BuildContext {
               ],
       );
   BoxDecoration get containerDecorationForImage => BoxDecoration(
-        color: primaryColorLight,
+        color: primaryColorLight2,
         borderRadius: BorderRadius.circular(16),
         border: Border.all(color: borderColor),
         boxShadow: isDarkTheme
@@ -283,121 +288,108 @@ class CustomTheme {
       displayColor: primaryText,
     );
 
-    TextStyle interStyle({
-      required double size,
-      required FontWeight weight,
-      Color? color,
-      double? height,
-      double? letterSpacing,
-    }) =>
-        GoogleFonts.inter(
-          fontSize: size,
-          fontWeight: weight,
-          color: color ?? primaryText,
-          height: height,
-          letterSpacing: letterSpacing,
-        );
-
-    TextStyle manropeStyle({
-      required double size,
-      required FontWeight weight,
-      Color? color,
-      double? height,
-      double? letterSpacing,
-    }) =>
-        GoogleFonts.manrope(
-          fontSize: size,
-          fontWeight: weight,
-          color: color ?? primaryText,
-          height: height,
-          letterSpacing: letterSpacing,
-        );
-
     final TextTheme textTheme = baseTextTheme.copyWith(
-      // Display and page headings — Manrope.
-      displayLarge: manropeStyle(
-        size: 30,
-        weight: FontWeight.w900,
+      // Display
+      displayLarge: GoogleFonts.manrope(
+        fontSize: 30,
+        fontWeight: FontWeight.w900,
         height: 1.18,
         letterSpacing: -0.7,
+        color: primaryText,
       ),
-      displayMedium: manropeStyle(
-        size: 28,
-        weight: FontWeight.w900,
+      displayMedium: GoogleFonts.manrope(
+        fontSize: 28,
+        fontWeight: FontWeight.w900,
         height: 1.2,
         letterSpacing: -0.5,
+        color: primaryText,
       ),
-      displaySmall: manropeStyle(
-        size: 26,
-        weight: FontWeight.w900,
+      displaySmall: GoogleFonts.manrope(
+        fontSize: 26,
+        fontWeight: FontWeight.w900,
         height: 1.22,
         letterSpacing: -0.3,
+        color: primaryText,
       ),
-      headlineLarge: manropeStyle(
-        size: 24,
-        weight: FontWeight.w900,
+
+      // Headlines
+      headlineLarge: GoogleFonts.manrope(
+        fontSize: 24,
+        fontWeight: FontWeight.w900,
         height: 1.25,
+        color: primaryText,
       ),
-      headlineMedium: manropeStyle(
-        size: 22,
-        weight: FontWeight.w800,
+      headlineMedium: GoogleFonts.manrope(
+        fontSize: 22,
+        fontWeight: FontWeight.w800,
         height: 1.25,
+        color: primaryText,
       ),
-      headlineSmall: manropeStyle(
-        size: 20,
-        weight: FontWeight.w700,
+      headlineSmall: GoogleFonts.manrope(
+        fontSize: 20,
+        fontWeight: FontWeight.w700,
         height: 1.3,
+        color: primaryText,
       ),
-      // Card, product and section titles — Manrope.
-      titleLarge: manropeStyle(
-        size: 18,
-        weight: FontWeight.w700,
+
+      // Titles
+      titleLarge: GoogleFonts.manrope(
+        fontSize: 18,
+        fontWeight: FontWeight.w700,
         height: 1.3,
+        color: primaryText,
       ),
-      titleMedium: manropeStyle(
-        size: 16,
-        weight: FontWeight.w700,
+      titleMedium: GoogleFonts.manrope(
+        fontSize: 16,
+        fontWeight: FontWeight.w700,
         height: 1.3,
+        color: primaryText,
       ),
-      titleSmall: manropeStyle(
-        size: 14,
-        weight: FontWeight.w600,
+      titleSmall: GoogleFonts.manrope(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
         height: 1.3,
+        color: primaryText,
       ),
-      // Descriptions, product details and body copy — Inter.
-      bodyLarge: interStyle(
-        size: 16,
-        weight: FontWeight.w500,
+
+      // Body
+      bodyLarge: GoogleFonts.inter(
+        fontSize: 16,
+        fontWeight: FontWeight.w500,
         height: 1.5,
+        color: primaryText,
       ),
-      bodyMedium: interStyle(
-        size: 14,
-        weight: FontWeight.w400,
+      bodyMedium: GoogleFonts.inter(
+        fontSize: 14,
+        fontWeight: FontWeight.w400,
         height: 1.5,
+        color: primaryText,
       ),
-      bodySmall: interStyle(
-        size: 12,
-        weight: FontWeight.w400,
-        color: secondaryText,
+      bodySmall: GoogleFonts.inter(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
         height: 1.45,
-      ),
-      // Buttons, tabs, labels and metadata — Inter.
-      labelLarge: interStyle(
-        size: 14,
-        weight: FontWeight.w600,
-        height: 1.2,
-      ),
-      labelMedium: interStyle(
-        size: 12,
-        weight: FontWeight.w500,
         color: secondaryText,
-        height: 1.2,
       ),
-      labelSmall: interStyle(
-        size: 11,
-        weight: FontWeight.w500,
-        color: secondaryText,
+
+      // Labels
+      labelLarge: GoogleFonts.inter(
+        fontSize: 14,
+        fontWeight: FontWeight.w600,
         height: 1.2,
+        color: primaryText,
+      ),
+      labelMedium: GoogleFonts.inter(
+        fontSize: 12,
+        fontWeight: FontWeight.w500,
+        height: 1.2,
+        color: secondaryText,
+      ),
+      labelSmall: GoogleFonts.inter(
+        fontSize: 11,
+        fontWeight: FontWeight.w500,
+        height: 1.2,
+        color: secondaryText,
       ),
     );
 

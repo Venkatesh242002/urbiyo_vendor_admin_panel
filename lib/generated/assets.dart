@@ -50,6 +50,14 @@ class Assets {
   /// assets/images/tablet-splash-background.jpg
   static const String imagesTabletSplashBackground = "assets/images/tablet-splash-background.jpg";
 
+  /// Assets for imagesVerificationPending
+  /// assets/images/verification_pending.png
+  static const String imagesVerificationPending = "assets/images/verification_pending.png";
+
+  /// Assets for imagesVerificationRejecter
+  /// assets/images/verification_rejecter.png
+  static const String imagesVerificationRejecter = "assets/images/verification_rejecter.png";
+
   /// Assets for imagesWebSplashBackground
   /// assets/images/web-splash-background.jpg
   static const String imagesWebSplashBackground = "assets/images/web-splash-background.jpg";

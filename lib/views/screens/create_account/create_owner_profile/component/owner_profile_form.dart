@@ -39,9 +39,7 @@ class OwnerProfileFrom extends StatelessWidget {
               sizedBoxHeight(height: 24),
               Container(
                 padding: EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                    color: context.primaryColorLight,
-                    borderRadius: BorderRadius.circular(12)),
+                decoration: context.containerDecorationForImage,
                 child: Row(
                   children: [
                     Icon(
