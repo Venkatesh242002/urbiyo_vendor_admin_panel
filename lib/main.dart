@@ -5,7 +5,6 @@ import 'package:flutter_web_plugins/url_strategy.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:toastification/toastification.dart';
 
-import 'package:vlr/routes/app_navigator_key.dart';
 import 'package:vlr/routes/app_router.dart';
 import 'package:vlr/services/constants.dart';
 import 'package:vlr/services/theme.dart';
@@ -64,29 +63,14 @@ class _MyAppState extends State<MyApp> with WidgetsBindingObserver {
       child: ValueListenableBuilder<ThemeMode>(
         valueListenable: AppThemePreference.themeModeNotifier,
         builder: (context, selectedThemeMode, _) {
-          return MaterialApp(
+          return MaterialApp.router(
             title: AppConstants.appName,
-
-            navigatorKey: rootNavigatorKey,
             scaffoldMessengerKey: snackBarKey,
-
             theme: CustomTheme.light,
             darkTheme: CustomTheme.dark,
             themeMode: selectedThemeMode,
-
             debugShowCheckedModeBanner: false,
-
-            // Application initialization route
-            initialRoute: AppRouter.initialRoute,
-
-            // All application routes.
-            routes: AppRouter.routes,
-
-            // Unknown routes.
-            onUnknownRoute: AppRouter.onUnknownRoute,
-
-            // Do not set home or a fixed initialRoute.
-            // This allows Flutter Web to use the incoming URL.
+            routerConfig: AppRouter.router,
           );
         },
       ),

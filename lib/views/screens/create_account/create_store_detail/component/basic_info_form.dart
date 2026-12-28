@@ -1,6 +1,5 @@
 import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:vlr/controllers/auth_controller.dart';
 import 'package:vlr/controllers/business_onboarding_controller.dart';
 import 'package:vlr/services/constants.dart';
 import 'package:vlr/views/widget/text_box/app_text_box.dart';

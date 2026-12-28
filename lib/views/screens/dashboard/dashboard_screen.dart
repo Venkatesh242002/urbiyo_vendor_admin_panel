@@ -4,7 +4,6 @@ import 'package:get/get_state_manager/get_state_manager.dart';
 import 'package:vlr/views/utility/app_them_helper.dart';
 
 import '../../../controllers/dashboard_controller.dart';
-import '../../../generated/assets.dart';
 import '../../../services/theme.dart';
 
 class DashboardScreen extends StatefulWidget {

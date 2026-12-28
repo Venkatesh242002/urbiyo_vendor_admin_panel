@@ -1,5 +1,6 @@
 // ignore_for_file: no_leading_underscores_for_local_identifiers
 
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:intl/intl.dart';
 import 'package:vlr/routes/app_navigator_key.dart';
@@ -64,34 +65,30 @@ void navigate({
   Object? data,
 }) {
   if (isRemoveUntil) {
-    Navigator.of(context).pushNamedAndRemoveUntil(
-      route,
-      (route) => false,
-      arguments: data,
-    );
+    // Clear the existing navigation stack.
+    context.go(route, extra: data);
   } else if (isReplace) {
-    Navigator.of(context).pushReplacementNamed(
-      route,
-      arguments: data,
-    );
+    // Replace the current screen.
+    context.pushReplacement(route, extra: data);
   } else {
-    Navigator.of(context).pushNamed(
-      route,
-      arguments: data,
-    );
+    // Push a new screen and preserve the previous screen.
+    context.push(route, extra: data);
   }
 }
-
-// -------------------------------------------------------
-// POP
-// -------------------------------------------------------
 
 void pop(
   BuildContext context, {
   Object? data,
+  String? fallbackRoute,
 }) {
-  if (Navigator.of(context).canPop()) {
-    Navigator.of(context).pop(data);
+  final router = GoRouter.of(context);
+
+  if (router.canPop()) {
+    router.pop(data);
+  } else if (fallbackRoute != null) {
+    // Navigate to the specified previous screen
+    // when the current screen was opened directly.
+    router.go(fallbackRoute);
   }
 }
 

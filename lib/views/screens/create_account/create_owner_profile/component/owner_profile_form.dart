@@ -1,7 +1,6 @@
 import 'package:flutter/services.dart';
 import 'package:get/state_manager.dart';
 import 'package:material_ui/material_ui.dart';
-import 'package:vlr/controllers/auth_controller.dart';
 import 'package:vlr/controllers/business_onboarding_controller.dart';
 import 'package:vlr/routes/app_routes.dart';
 import 'package:vlr/services/constants.dart';
