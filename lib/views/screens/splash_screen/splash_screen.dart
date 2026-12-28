@@ -33,7 +33,7 @@ class _SplashScreenState extends State<SplashScreen> {
       navigate(
         context: context,
         route: AppRoutes.login,
-        isReplace: true,
+        // isReplace: true,
       );
 
       // }

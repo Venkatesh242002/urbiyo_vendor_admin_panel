@@ -60,34 +60,24 @@ String capitalize(String? s) {
 void navigate({
   required BuildContext context,
   required String route,
-  bool isReplace = false,
-  bool isRemoveUntil = false,
   Object? data,
 }) {
-  if (isRemoveUntil) {
-    // Clear the existing navigation stack.
-    context.go(route, extra: data);
-  } else if (isReplace) {
-    // Replace the current screen.
-    context.pushReplacement(route, extra: data);
-  } else {
-    // Push a new screen and preserve the previous screen.
-    context.push(route, extra: data);
-  }
+  // Update the browser URL and navigate to the requested screen.
+  context.go(route, extra: data);
 }
 
 void pop(
   BuildContext context, {
   Object? data,
   String? fallbackRoute,
+  bool isReplace = false,
+  bool isRemoveUntil = false,
 }) {
   final router = GoRouter.of(context);
 
   if (router.canPop()) {
     router.pop(data);
   } else if (fallbackRoute != null) {
-    // Navigate to the specified previous screen
-    // when the current screen was opened directly.
     router.go(fallbackRoute);
   }
 }
