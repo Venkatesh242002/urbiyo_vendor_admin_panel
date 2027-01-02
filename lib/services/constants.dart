@@ -194,7 +194,7 @@ class AppConstants {
   String get getBaseUrl => baseUrl;
   set setBaseUrl(String url) => baseUrl = url;
 
-  static String baseUrl = 'https://app.feetrack.in/api';
+  static String baseUrl = 'http://localhost:8080/api/v1';
 
   static String appNameFirstHalf = 'Urbiyo';
   static String appNameSecondHalf = '';
@@ -206,7 +206,8 @@ class AppConstants {
   static const String dashboard = '/hrms/dashboard';
 
   // Auth
-  static const String registrationPost = '/partner/register';
+  static const String register = '/auth/vendor/register';
+  static const String login = '/auth/vendor/login';
 
   // container
   static const double horizontalPadding = 16;

@@ -26,17 +26,26 @@ class RegisterScreen extends StatefulWidget {
 
 class _RegisterScreenState extends State<RegisterScreen> {
   final registerScreen = GlobalKey<FormState>();
-  void registerSubmitFun() {
+
+  void registerSubmitFun(AuthController authController) {
+    FocusScope.of(context).unfocus();
     navigate(
       context: context,
       route: AppRoutes.createOwnerProfile,
     );
-    FocusScope.of(context).unfocus();
-
-    if (registerScreen.currentState!.validate()) {
-      // Call your AuthController
-      // login method here.
-    }
+    // if (registerScreen.currentState!.validate()) {
+    //   authController.registerUser().then((value) {
+    //     if (value.isSuccess) {
+    //       showToast(message: value.message, typeCheck: value.isSuccess);
+    //       navigate(
+    //         context: context,
+    //         route: AppRoutes.createOwnerProfile,
+    //       );
+    //     } else {
+    //       showToast(message: value.message, typeCheck: value.isSuccess);
+    //     }
+    //   });
+    // }
   }
 
   void moveToLoginScreen() {
@@ -170,7 +179,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                 const SizedBox(height: 16),
 
                                 AppTextFieldWithHeading(
-                                  controller: authController.emailController,
+                                  controller: authController.mobileController,
                                   labelText: "Mobile Number",
                                   preFixWidget: Padding(
                                     padding: const EdgeInsets.all(10.0),
@@ -233,7 +242,8 @@ class _RegisterScreenState extends State<RegisterScreen> {
 
                                 // Password field.
                                 AppTextFieldWithHeading(
-                                  controller: authController.passwordController,
+                                  controller:
+                                      authController.confirmPasswordController,
                                   labelText: "Confirm Password",
                                   preFixWidget: Icon(
                                     Icons.lock_outline,
@@ -259,12 +269,77 @@ class _RegisterScreenState extends State<RegisterScreen> {
                                     FocusScope.of(context).unfocus();
                                   },
                                 ),
+                                const SizedBox(height: 12),
+
+// Terms and Conditions
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    SizedBox(
+                                      width: 28,
+                                      height: 28,
+                                      child: Checkbox(
+                                        value: authController.termsAgreed,
+                                        activeColor: Theme.of(context)
+                                            .colorScheme
+                                            .primary,
+                                        onChanged: (value) {
+                                          authController.updateTermsAgreed(
+                                              value: value);
+                                        },
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: CustomText(
+                                        "I agree to the Terms & Conditions",
+                                        style: Helper(context)
+                                            .textTheme
+                                            .bodyMedium,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+
+                                const SizedBox(height: 8),
+
+// Privacy Policy
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    SizedBox(
+                                      width: 28,
+                                      height: 28,
+                                      child: Checkbox(
+                                        value: authController.privacyAgreed,
+                                        activeColor: Theme.of(context)
+                                            .colorScheme
+                                            .primary,
+                                        onChanged: (value) {
+                                          authController.updatePrivacyAgreed(
+                                              value: value);
+                                        },
+                                      ),
+                                    ),
+                                    const SizedBox(width: 8),
+                                    Expanded(
+                                      child: CustomText(
+                                        "I agree to the Privacy Policy",
+                                        style: Helper(context)
+                                            .textTheme
+                                            .bodyMedium,
+                                      ),
+                                    ),
+                                  ],
+                                ),
 
                                 const SizedBox(height: 20),
 
                                 // Login button.
                                 CustomButton(
-                                  onTap: registerSubmitFun,
+                                  onTap: () {
+                                    registerSubmitFun(authController);
+                                  },
                                   title: "Create Account",
                                 ),
 

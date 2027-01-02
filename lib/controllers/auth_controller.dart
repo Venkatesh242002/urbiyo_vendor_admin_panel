@@ -1,12 +1,14 @@
-import 'dart:typed_data';
+import 'dart:developer';
 
-import 'package:material_ui/material_ui.dart';
+import 'package:get/get_connect/http/src/multipart/form_data.dart';
+import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_disposable.dart';
 import 'package:get/get_state_manager/src/simple/get_controllers.dart';
-import 'package:vlr/controllers/service_controller.dart';
+import 'package:material_ui/material_ui.dart';
+
+import 'package:vlr/data/models/response/response_model.dart';
 
 import '../data/repositories/auth_repo.dart';
-import 'package:file_picker/file_picker.dart';
 
 class AuthController extends GetxController implements GetxService {
   final AuthRepo authRepo;
@@ -14,158 +16,212 @@ class AuthController extends GetxController implements GetxService {
   AuthController({required this.authRepo});
 
   bool isLoading = false;
-  bool acceptTerms = true;
 
-  TextEditingController emailController = TextEditingController();
-  TextEditingController passwordController = TextEditingController();
-  TextEditingController firstNameController = TextEditingController();
-  TextEditingController middleNameController = TextEditingController();
-  TextEditingController lastNameController = TextEditingController();
-  TextEditingController mobileController = TextEditingController();
-  TextEditingController confirmPasswordController = TextEditingController();
-  TextEditingController optController = TextEditingController();
+  // Registration agreement
+  bool termsAgreed = false;
+  bool privacyAgreed = false;
 
-  // Future<ResponseModel> generatedOtp({required String phone}) async {
-  //   log('----------- generatedOtp Called ----------');
-  //
-  //   ResponseModel responseModel;
-  //   _isLoading = true;
-  //   update();
-  //
-  //   try {
-  //     Response response = await authRepo.generateOtp(phone: phone);
-  //     if ((response.data as Map).containsKey('errors')) {
-  //       Fluttertoast.showToast(msg: '${response.data['message']}', toastLength: Toast.LENGTH_LONG);
-  //       responseModel = ResponseModel(false, response.statusMessage ?? '', response.data['errors']);
-  //     } else if (response.statusCode == 200 && response.data['success']) {
-  //       responseModel = ResponseModel(true, response.statusMessage ?? '', response.data['message']);
-  //       Fluttertoast.showToast(msg: '${response.data['message']}', toastLength: Toast.LENGTH_LONG);
-  //     } else {
-  //       responseModel = ResponseModel(false, response.statusMessage ?? '', response.data['errors']);
-  //     }
-  //   } catch (e) {
-  //     responseModel = ResponseModel(false, "CATCH");
-  //     log('++++++++++++++ ${e.toString()} +++++++++++++++++++++++++', name: "ERROR AT generatedOtp()");
-  //   }
-  //
-  //   _isLoading = false;
-  //   update();
-  //   return responseModel;
-  // }
-  //
-  // Future<ResponseModel> verifyOtp({required String phone, required String otp}) async {
-  //   log('----------- verifyOtp Called ----------');
-  //
-  //   ResponseModel responseModel;
-  //   _isLoading = true;
-  //   update();
-  //
-  //   try {
-  //     Response response = await authRepo.verifyOtp(phone: phone, otp: otp);
-  //     if ((response.data as Map).containsKey('errors')) {
-  //       Fluttertoast.showToast(msg: '${response.data['message']}', toastLength: Toast.LENGTH_LONG);
-  //       responseModel = ResponseModel(false, response.statusMessage ?? '', response.data['errors']);
-  //     } else if (response.statusCode == 200 && response.data['success']) {
-  //       if (response.data['otp_verified']) {
-  //         responseModel = ResponseModel(true, response.statusMessage ?? '');
-  //         setUserToken(id: response.data['token']);
-  //         Fluttertoast.showToast(msg: 'Otp Verified', toastLength: Toast.LENGTH_LONG);
-  //       } else {
-  //         responseModel = ResponseModel(true, response.statusMessage ?? '');
-  //         Fluttertoast.showToast(msg: 'Incorrect Otp', toastLength: Toast.LENGTH_LONG);
-  //       }
-  //     } else {
-  //       Fluttertoast.showToast(msg: 'Something Went Wrong', toastLength: Toast.LENGTH_LONG);
-  //       responseModel = ResponseModel(false, response.statusMessage ?? '', response.data['errors']);
-  //     }
-  //   } catch (e) {
-  //     responseModel = ResponseModel(false, "CATCH");
-  //     log('++++++++++++++ ${e.toString()} +++++++++++++++++++++++++', name: "ERROR AT verifyOtp()");
-  //   }
-  //
-  //   _isLoading = false;
-  //   update();
-  //   return responseModel;
-  // }
-  //
-  // Future<ResponseModel> logoutUser() async {
-  //   log('----------------- logoutUser Called ----------------');
-  //
-  //   ResponseModel responseModel;
-  //
-  //   try {
-  //     Response response = await authRepo.logoutUser();
-  //
-  //     if (response.statusCode == 200) {
-  //       if (response.data['success'] == true && response.data['message'] != null) {
-  //         clearSharedData();
-  //         Navigator.pushAndRemoveUntil(navigatorKey.currentContext!, getCustomRoute(child: const LoginScreen()), (route) => false);
-  //         responseModel = ResponseModel(true, response.statusMessage ?? '');
-  //         Fluttertoast.showToast(msg: response.data['message']);
-  //       } else {
-  //         responseModel = ResponseModel(false, response.statusMessage ?? '');
-  //       }
-  //     } else {
-  //       responseModel = ResponseModel(false, response.statusMessage ?? '');
-  //     }
-  //   } catch (e) {
-  //     responseModel = ResponseModel(false, "CATCH");
-  //     log('++++++++++++++ ${e.toString()} +++++++++++++++++++++++++', name: "ERROR AT logoutUser()");
-  //   }
-  //
-  //   return responseModel;
-  // }
-  //
-  // Future<ResponseModel> getUserProfileData() async {
-  //   log('----------- getUserProfileData Called ----------');
-  //
-  //   ResponseModel responseModel;
-  //   _isLoading = true;
-  //   update();
-  //
-  //   try {
-  //     Response response = await authRepo.getUser();
-  //     if (response.statusCode == 200) {
-  //       log(response.data.toString(), name: 'ResponseDATA');
-  //       if (response.data['success'] == true && response.data['data'] != null) {
-  //         _userModel = UserModel.fromJson(response.data['data']);
-  //         log(response.statusMessage!, name: "UserModel");
-  //         authRepo.saveUserId('${_userModel!.id}');
-  //         setGloabalViewStatus(status: _userModel?.isManager ?? false);
-  //         responseModel = ResponseModel(true, '${response.statusMessage}');
-  //       } else {
-  //         responseModel = ResponseModel(false, response.statusMessage ?? '');
-  //       }
-  //     } else {
-  //       ApiChecker.checkApi(response);
-  //       responseModel = ResponseModel(false, "${response.statusMessage}");
-  //     }
-  //   } catch (e) {
-  //     log('---- ${e.toString()} ----', name: "ERROR AT getUserProfileData()");
-  //     responseModel = ResponseModel(false, "$e");
-  //   }
-  //
-  //   _isLoading = false;
-  //   update();
-  //   return responseModel;
-  // }
+  // Text controllers
+  final TextEditingController emailController = TextEditingController();
+  final TextEditingController passwordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
 
-  @override
-  void dispose() {
-    emailController.dispose();
-    passwordController.dispose();
-    firstNameController.dispose();
-    lastNameController.dispose();
-    mobileController.dispose();
-    confirmPasswordController.dispose();
-    optController.dispose();
-    super.dispose();
-  }
+  final TextEditingController businessNameController = TextEditingController();
 
-  void toggleTerms() {
-    acceptTerms = !acceptTerms;
+  final TextEditingController firstNameController = TextEditingController();
+  final TextEditingController middleNameController = TextEditingController();
+  final TextEditingController lastNameController = TextEditingController();
+
+  final TextEditingController mobileController = TextEditingController();
+  final TextEditingController optController = TextEditingController();
+
+  // --------------------------------------------------
+  // TERMS & PRIVACY AGREEMENT
+  // --------------------------------------------------
+
+  void updateTermsAgreed({required bool? value}) {
+    termsAgreed = value ?? false;
     update();
   }
+
+  void updatePrivacyAgreed({required bool? value}) {
+    privacyAgreed = value ?? false;
+    update();
+  }
+
+  bool get hasAcceptedAgreements => termsAgreed && privacyAgreed;
+
+  void resetAgreements() {
+    termsAgreed = false;
+    privacyAgreed = false;
+    update();
+  }
+
+  // --------------------------------------------------
+  // REGISTER USER
+  // --------------------------------------------------
+
+  Future<ResponseModel> registerUser() async {
+    log('----------- registerUser Called ----------');
+
+    isLoading = true;
+
+    // Both agreements are mandatory.
+    if (!termsAgreed || !privacyAgreed) {
+      return ResponseModel(
+        false,
+        "Please accept Terms & Conditions and Privacy Policy",
+      );
+    }
+
+    isLoading = true;
+    update();
+
+    try {
+      final Map<String, dynamic> data = {
+        "business_name": businessNameController.text.trim(),
+        "email": emailController.text.trim(),
+        "password": passwordController.text.trim(),
+        "confirmPassword": confirmPasswordController.text.trim(),
+        "terms_agreed": termsAgreed,
+        "privacy_agreed": privacyAgreed,
+      };
+
+      log("Registration Request: $data");
+
+      final Response response = await authRepo.register(
+        data: FormData(data),
+      );
+
+      log("Registration Response: ${response.body}");
+
+      final body = response.body;
+
+      if (body['status'] == true) {
+        final token = (body['data'] is Map ? body['data']['jwt'] : null);
+
+        if (token != null && token.toString().isNotEmpty) {
+          authRepo.saveUserToken(token.toString());
+        }
+
+        // Clear registration data after success.
+        clearRegistrationFields();
+
+        return ResponseModel(
+          true,
+          body['message']?.toString() ?? "Login successful",
+        );
+      }
+
+      final message = body is Map
+          ? body['message']?.toString() ?? "Error while Login user"
+          : "Invalid server response";
+
+      return ResponseModel(false, message);
+    } catch (e, stackTrace) {
+      log(
+        'ERROR AT registerUser(): $e',
+        error: e,
+        stackTrace: stackTrace,
+      );
+
+      return ResponseModel(
+        false,
+        "Error while registering user",
+      );
+    } finally {
+      isLoading = false;
+      update();
+    }
+  }
+  // --------------------------------------------------
+  // LOGIN USER
+  // --------------------------------------------------
+
+  Future<ResponseModel> loginUser() async {
+    log('----------- loginUser Called ----------');
+
+    isLoading = true;
+    update();
+
+    try {
+      final Map<String, dynamic> data = {
+        "email": emailController.text.trim(),
+        "password": passwordController.text.trim(),
+      };
+
+      log("loginUser Request: $data");
+
+      final Response response = await authRepo.register(
+        data: FormData(data),
+      );
+
+      final body = response.body;
+
+      if (body['status'] == true) {
+        final token = (body['data'] is Map ? body['data']['jwt'] : null);
+
+        if (token != null && token.toString().isNotEmpty) {
+          authRepo.saveUserToken(token.toString());
+        }
+
+        // Clear registration data after success.
+        clearRegistrationFields();
+
+        return ResponseModel(
+          true,
+          body['message']?.toString() ?? "Registration successful",
+        );
+      }
+
+      final message = body is Map
+          ? body['message']?.toString() ?? "Error while registering user"
+          : "Invalid server response";
+
+      return ResponseModel(false, message);
+    } catch (e, stackTrace) {
+      log(
+        'ERROR AT registerUser(): $e',
+        error: e,
+        stackTrace: stackTrace,
+      );
+
+      return ResponseModel(
+        false,
+        "Error while registering user",
+      );
+    } finally {
+      isLoading = false;
+      update();
+    }
+  }
+
+  // --------------------------------------------------
+  // CLEAR REGISTRATION FIELDS
+  // --------------------------------------------------
+
+  void clearRegistrationFields() {
+    emailController.clear();
+    passwordController.clear();
+    confirmPasswordController.clear();
+
+    businessNameController.clear();
+
+    firstNameController.clear();
+    middleNameController.clear();
+    lastNameController.clear();
+
+    mobileController.clear();
+    optController.clear();
+
+    termsAgreed = false;
+    privacyAgreed = false;
+  }
+
+  // --------------------------------------------------
+  // AUTH METHODS
+  // --------------------------------------------------
 
   bool isLoggedIn() {
     return authRepo.isLoggedIn();
@@ -177,5 +233,27 @@ class AuthController extends GetxController implements GetxService {
 
   String getUserToken() {
     return authRepo.getUserToken();
+  }
+
+  // --------------------------------------------------
+  // DISPOSE
+  // --------------------------------------------------
+
+  @override
+  void dispose() {
+    emailController.dispose();
+    passwordController.dispose();
+    confirmPasswordController.dispose();
+
+    businessNameController.dispose();
+
+    firstNameController.dispose();
+    middleNameController.dispose();
+    lastNameController.dispose();
+
+    mobileController.dispose();
+    optController.dispose();
+
+    super.dispose();
   }
 }
