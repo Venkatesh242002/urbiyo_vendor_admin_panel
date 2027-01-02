@@ -208,6 +208,7 @@ class AppConstants {
   // Auth
   static const String register = '/auth/vendor/register';
   static const String login = '/auth/vendor/login';
+  static const String fetchProfile = '/customers/me';
 
   // container
   static const double horizontalPadding = 16;

@@ -14,97 +14,97 @@ class BusinessOnBoardingController extends GetxController
   bool isLoading = false;
   bool acceptTerms = true;
 
-  // owner profile
-  TextEditingController ownerFirstNameController = TextEditingController();
-  TextEditingController ownerMiddleNameController = TextEditingController();
-  TextEditingController ownerLastNameController = TextEditingController();
-  TextEditingController ownerDateOfBirthController = TextEditingController();
-  TextEditingController ownerEmailController = TextEditingController();
-  TextEditingController ownerMobileController = TextEditingController();
+//   // owner profile
+//   TextEditingController ownerFirstNameController = TextEditingController();
+//   TextEditingController ownerMiddleNameController = TextEditingController();
+//   TextEditingController ownerLastNameController = TextEditingController();
+//   TextEditingController ownerDateOfBirthController = TextEditingController();
+//   TextEditingController ownerEmailController = TextEditingController();
+//   TextEditingController ownerMobileController = TextEditingController();
 
-  String? selectedGender;
+//   String? selectedGender;
 
-  void selectGender(String gender) {
-    selectedGender = gender;
-    update();
-  }
+//   void selectGender(String gender) {
+//     selectedGender = gender;
+//     update();
+//   }
 
-// Aadhaar front and back images
-  PlatformFile? aadhaarFrontFile;
-  PlatformFile? aadhaarBackFile;
+// // Aadhaar front and back images
+//   PlatformFile? aadhaarFrontFile;
+//   PlatformFile? aadhaarBackFile;
 
-  String? aadhaarFrontError;
-  String? aadhaarBackError;
+//   String? aadhaarFrontError;
+//   String? aadhaarBackError;
 
-// Pick front image
-  Future<void> pickAadhaarFront() async {
-    await _pickAadhaarImage(isFront: true);
-  }
+// // Pick front image
+//   Future<void> pickAadhaarFront() async {
+//     await _pickAadhaarImage(isFront: true);
+//   }
 
-// Pick back image
-  Future<void> pickAadhaarBack() async {
-    await _pickAadhaarImage(isFront: false);
-  }
+// // Pick back image
+//   Future<void> pickAadhaarBack() async {
+//     await _pickAadhaarImage(isFront: false);
+//   }
 
-// Common image picker
-  Future<void> _pickAadhaarImage({
-    required bool isFront,
-  }) async {
-    try {
-      final result = await FilePicker.pickFiles(
-        type: FileType.custom,
-        allowedExtensions: ['jpg', 'jpeg', 'png'],
-        withData: true,
-      );
+// // Common image picker
+//   Future<void> _pickAadhaarImage({
+//     required bool isFront,
+//   }) async {
+//     try {
+//       final result = await FilePicker.pickFiles(
+//         type: FileType.custom,
+//         allowedExtensions: ['jpg', 'jpeg', 'png'],
+//         withData: true,
+//       );
 
-      if (result == null || result.files.isEmpty) return;
+//       if (result == null || result.files.isEmpty) return;
 
-      final file = result.files.single;
+//       final file = result.files.single;
 
-      if (file.size > 5 * 1024 * 1024) {
-        if (isFront) {
-          aadhaarFrontError = 'Front image must not exceed 5 MB';
-        } else {
-          aadhaarBackError = 'Back image must not exceed 5 MB';
-        }
+//       if (file.size > 5 * 1024 * 1024) {
+//         if (isFront) {
+//           aadhaarFrontError = 'Front image must not exceed 5 MB';
+//         } else {
+//           aadhaarBackError = 'Back image must not exceed 5 MB';
+//         }
 
-        update();
-        return;
-      }
+//         update();
+//         return;
+//       }
 
-      if (isFront) {
-        aadhaarFrontFile = file;
-        aadhaarFrontError = null;
-      } else {
-        aadhaarBackFile = file;
-        aadhaarBackError = null;
-      }
+//       if (isFront) {
+//         aadhaarFrontFile = file;
+//         aadhaarFrontError = null;
+//       } else {
+//         aadhaarBackFile = file;
+//         aadhaarBackError = null;
+//       }
 
-      update();
-    } catch (e) {
-      if (isFront) {
-        aadhaarFrontError = 'Unable to select front image';
-      } else {
-        aadhaarBackError = 'Unable to select back image';
-      }
+//       update();
+//     } catch (e) {
+//       if (isFront) {
+//         aadhaarFrontError = 'Unable to select front image';
+//       } else {
+//         aadhaarBackError = 'Unable to select back image';
+//       }
 
-      update();
-    }
-  }
+//       update();
+//     }
+//   }
 
-// Remove front image
-  void removeAadhaarFront() {
-    aadhaarFrontFile = null;
-    aadhaarFrontError = null;
-    update();
-  }
+// // Remove front image
+//   void removeAadhaarFront() {
+//     aadhaarFrontFile = null;
+//     aadhaarFrontError = null;
+//     update();
+//   }
 
-// Remove back image
-  void removeAadhaarBack() {
-    aadhaarBackFile = null;
-    aadhaarBackError = null;
-    update();
-  }
+// // Remove back image
+//   void removeAadhaarBack() {
+//     aadhaarBackFile = null;
+//     aadhaarBackError = null;
+//     update();
+//   }
 
   //! store details
   TextEditingController storeBusinessNameController = TextEditingController();
@@ -275,12 +275,12 @@ class BusinessOnBoardingController extends GetxController
   @override
   void onClose() {
     // Owner profile controllers
-    ownerFirstNameController.dispose();
-    ownerMiddleNameController.dispose();
-    ownerLastNameController.dispose();
-    ownerDateOfBirthController.dispose();
-    ownerEmailController.dispose();
-    ownerMobileController.dispose();
+    // ownerFirstNameController.dispose();
+    // ownerMiddleNameController.dispose();
+    // ownerLastNameController.dispose();
+    // ownerDateOfBirthController.dispose();
+    // ownerEmailController.dispose();
+    // ownerMobileController.dispose();
 
     // Store detail controllers
     storeBusinessNameController.dispose();
@@ -293,8 +293,8 @@ class BusinessOnBoardingController extends GetxController
     storePincodeController.dispose();
 
     // Release selected image references
-    aadhaarFrontFile = null;
-    aadhaarBackFile = null;
+    // aadhaarFrontFile = null;
+    // aadhaarBackFile = null;
 
     storeBannerImage = null;
     storeBannerImageBytes = null;

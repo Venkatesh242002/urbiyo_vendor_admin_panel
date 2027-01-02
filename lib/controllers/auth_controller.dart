@@ -1,5 +1,6 @@
 import 'dart:developer';
 
+import 'package:file_picker/file_picker.dart';
 import 'package:get/get_connect/http/src/multipart/form_data.dart';
 import 'package:get/get_connect/http/src/response/response.dart';
 import 'package:get/get_state_manager/src/rx_flutter/rx_disposable.dart';
@@ -7,6 +8,7 @@ import 'package:get/get_state_manager/src/simple/get_controllers.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'package:vlr/data/models/response/response_model.dart';
+import 'package:vlr/data/models/user_model.dart';
 
 import '../data/repositories/auth_repo.dart';
 
@@ -153,7 +155,7 @@ class AuthController extends GetxController implements GetxService {
 
       log("loginUser Request: $data");
 
-      final Response response = await authRepo.register(
+      final Response response = await authRepo.login(
         data: FormData(data),
       );
 
@@ -195,6 +197,156 @@ class AuthController extends GetxController implements GetxService {
       isLoading = false;
       update();
     }
+  }
+  // --------------------------------------------------
+  //* fetch profile
+  // --------------------------------------------------
+
+  String? selectedGender;
+  String? profileImageUrl;
+  final TextEditingController dateOfBirthController = TextEditingController();
+
+  void selectGender(String gender) {
+    selectedGender = gender;
+    update();
+  }
+
+// Aadhaar front and back images
+  PlatformFile? aadhaarFrontFile;
+  PlatformFile? aadhaarBackFile;
+
+  String? aadhaarFrontError;
+  String? aadhaarBackError;
+
+// Pick front image
+  Future<void> pickAadhaarFront() async {
+    await _pickAadhaarImage(isFront: true);
+  }
+
+// Pick back image
+  Future<void> pickAadhaarBack() async {
+    await _pickAadhaarImage(isFront: false);
+  }
+
+// Common image picker
+  Future<void> _pickAadhaarImage({
+    required bool isFront,
+  }) async {
+    try {
+      final result = await FilePicker.pickFiles(
+        type: FileType.custom,
+        allowedExtensions: ['jpg', 'jpeg', 'png'],
+        withData: true,
+      );
+
+      if (result == null || result.files.isEmpty) return;
+
+      final file = result.files.single;
+
+      if (file.size > 5 * 1024 * 1024) {
+        if (isFront) {
+          aadhaarFrontError = 'Front image must not exceed 5 MB';
+        } else {
+          aadhaarBackError = 'Back image must not exceed 5 MB';
+        }
+
+        update();
+        return;
+      }
+
+      if (isFront) {
+        aadhaarFrontFile = file;
+        aadhaarFrontError = null;
+      } else {
+        aadhaarBackFile = file;
+        aadhaarBackError = null;
+      }
+
+      update();
+    } catch (e) {
+      if (isFront) {
+        aadhaarFrontError = 'Unable to select front image';
+      } else {
+        aadhaarBackError = 'Unable to select back image';
+      }
+
+      update();
+    }
+  }
+
+// Remove front image
+  void removeAadhaarFront() {
+    aadhaarFrontFile = null;
+    aadhaarFrontError = null;
+    update();
+  }
+
+// Remove back image
+  void removeAadhaarBack() {
+    aadhaarBackFile = null;
+    aadhaarBackError = null;
+    update();
+  }
+
+  UserModel? userModel;
+  Future<ResponseModel> fetchProfile() async {
+    log('----------- fetchProfile Called ----------');
+
+    isLoading = true;
+    update();
+
+    try {
+      final Response response = await authRepo.fetchProfile();
+
+      final body = response.body['data'];
+
+      if (body['status'] == true) {
+        userModel = UserModel.fromJson(body);
+        fillDataProfileTestController(userModel);
+        return ResponseModel(
+          true,
+          body['message']?.toString() ?? "fetchProfile successful",
+        );
+      }
+
+      final message = body is Map
+          ? body['message']?.toString() ?? "Error while fetchProfile user"
+          : "Invalid server response";
+
+      return ResponseModel(false, message);
+    } catch (e, stackTrace) {
+      log(
+        'ERROR AT fetchProfile(): $e',
+        error: e,
+        stackTrace: stackTrace,
+      );
+
+      return ResponseModel(
+        false,
+        "Error while fetchProfile user",
+      );
+    } finally {
+      isLoading = false;
+      update();
+    }
+  }
+
+  // --------------------------------------------------
+  // FILL PROFILE CONTROLLERS
+  // --------------------------------------------------
+
+  void fillDataProfileTestController(UserModel? user) {
+    if (user == null) return;
+
+    firstNameController.text = user.firstName ?? "";
+    lastNameController.text = user.lastName ?? "";
+    emailController.text = user.email ?? "";
+    mobileController.text = user.mobile ?? "";
+    selectedGender = user.gender?.toString() ?? "";
+    dateOfBirthController.text = user.dateOfBirth?.toString() ?? "";
+    profileImageUrl = user.profileImageUrl?.toString();
+
+    update();
   }
 
   // --------------------------------------------------

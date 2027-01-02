@@ -25,6 +25,10 @@ class AuthRepo {
         "login",
         data,
       );
+  Future<Response> fetchProfile() async => await apiClient.getData(
+        AppConstants.login,
+        "fetchProfile",
+      );
 
   String getUserToken() {
     return sharedPreferences.getString(AppConstants.token) ?? "";

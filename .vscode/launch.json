@@ -8,6 +8,12 @@
       "deviceId": "chrome",
       "flutterMode": "debug",
       "console": "debugConsole"
+    },
+    {
+      "name": "Flutter (lib/data/models/body/user_profile.dart)",
+      "type": "dart",
+      "request": "launch",
+      "program": "lib/data/models/body/user_profile.dart"
     }
   ]
 }
